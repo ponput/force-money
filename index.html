@@ -55,39 +55,47 @@
       text-decoration: underline; cursor: pointer; padding: 8px 16px;
     }
     .settings-trigger {
-      position: fixed; top: max(18px, calc(env(safe-area-inset-top) + 10px)); right: 18px;
+      position: fixed; top: max(52px, calc(env(safe-area-inset-top) + 12px)); right: 18px;
       z-index: 55; width: 40px; height: 40px; border-radius: 13px;
       border: 1px solid #1E293B; background: rgba(17, 24, 39, 0.85);
       color: #94A3B8; font-size: 18px; display: flex; align-items: center; justify-content: center;
       cursor: pointer; touch-action: manipulation;
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
-    .settings-trigger:active { transform: scale(0.92); color: #10B981; border-color: #10B981; }
 
-    /* ==================== SLOW SIGNAL FLOATING BUTTON ==================== */
+    /* ==================== SLOW SIGNAL FLOATING BAR (มีปุ่มปิด ✕) ==================== */
     #slowSignalBar {
       position: fixed; left: 50%; transform: translateX(-50%);
-      bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px));
-      z-index: 75; display: flex; align-items: center; gap: 8px;
-      padding: 10px 16px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(245, 158, 11, 0.6);
-      color: #FDE68A; font-size: 13px; font-weight: 700; white-space: nowrap;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.65); cursor: pointer;
+      bottom: max(96px, calc(env(safe-area-inset-bottom) + 84px));
+      z-index: 75; display: flex; align-items: center; gap: 6px;
+      padding: 6px 8px 6px 14px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(245, 158, 11, 0.6);
+      color: #FDE68A; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+    }
+    #slowSignalBar .slow-go-btn {
+      background: none; border: none; color: #FDE68A; font-size: 12.5px; font-weight: 700;
+      padding: 4px 2px; cursor: pointer;
+    }
+    #slowSignalBar .slow-close-btn {
+      width: 24px; height: 24px; border-radius: 999px; border: none;
+      background: rgba(255,255,255,0.12); color: #CBD5E1; font-size: 12px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    /* ==================== OFFLINE QUICK ENTRY SCREEN (V12.3) ==================== */
+    /* ==================== OFFLINE QUICK ENTRY SCREEN (V12.3.1) ==================== */
     #offlineScreen {
       position: fixed; inset: 0; z-index: 60; background: #090D16;
       display: flex; flex-direction: column;
-      padding-top: max(12px, env(safe-area-inset-top));
+      padding-top: max(54px, calc(env(safe-area-inset-top, 0px) + 14px));
       padding-bottom: max(16px, env(safe-area-inset-bottom));
     }
     .off-header {
       padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      border-bottom: 1px solid #1E293B; background: #0D1322; flex-shrink: 0;
+      border-top: 1px solid #1E293B; border-bottom: 1px solid #1E293B; background: #0D1322; flex-shrink: 0;
     }
     .off-body {
-      flex: 1; overflow-y: auto; padding: 14px 16px 24px;
+      flex: 1; overflow-y: auto; padding: 14px 16px 28px;
       max-width: 440px; width: 100%; margin: 0 auto;
       display: flex; flex-direction: column; gap: 12px;
     }
@@ -122,6 +130,25 @@
     }
     .off-input:focus { border-color: #10B981; }
     .off-amt-input { font-size: 24px; font-weight: 700; padding: 8px 12px; }
+    .off-combo { position: relative; }
+    .off-combo-btn {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 30px; height: 30px; border-radius: 8px; border: none;
+      background: #1E293B; color: #34D399; font-size: 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .off-dd-menu {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 80;
+      background: #0F172A; border: 1px solid #334155; border-radius: 12px;
+      max-height: 200px; overflow-y: auto; box-shadow: 0 14px 32px rgba(0,0,0,0.75);
+    }
+    .off-dd-opt {
+      width: 100%; padding: 10px 12px; border: none; border-bottom: 1px solid #1E293B;
+      background: transparent; color: #F8FAFC; font-size: 13px; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
+    }
+    .off-dd-opt:last-child { border-bottom: none; }
+    .off-dd-opt:active { background: #1E293B; }
     .off-pic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .off-pic-btn {
       padding: 10px; border-radius: 12px; border: 1px dashed #334155;
@@ -144,12 +171,12 @@
     .off-toast {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
-      z-index: 90; padding: 10px 16px; border-radius: 14px;
+      z-index: 95; padding: 10px 16px; border-radius: 14px;
       background: #1E293B; border: 1px solid #10B981; color: #FFF; font-size: 12.5px; font-weight: 600;
       box-shadow: 0 10px 24px rgba(0,0,0,0.6); max-width: 90vw; text-align: center;
     }
 
-    /* ==================== SPLASH SCREEN (เดิม 100%) ==================== */
+    /* ==================== SPLASH SCREEN ==================== */
     #splashScreen {
       position: fixed; inset: 0; z-index: 80;
       background: radial-gradient(circle at 50% 42%, #0F172A 0%, #090D16 68%);
@@ -220,10 +247,11 @@
 <body>
   <iframe id="appFrame" allow="camera; clipboard-read; clipboard-write"></iframe>
 
-  <!-- ปุ่มทางลัดเข้าโหมดออฟไลน์เมื่อสัญญาณช้าเกิน 4 วินาที -->
-  <button type="button" id="slowSignalBar" class="hidden" onclick="openOfflineScreen()">
-    📶 สัญญาณช้า? เข้าโหมดจดออฟไลน์เลย
-  </button>
+  <!-- ปุ่มทางลัดเข้าโหมดออฟไลน์เมื่อสัญญาณช้าเกิน 4 วินาที (ปิดได้) -->
+  <div id="slowSignalBar" class="hidden">
+    <button type="button" class="slow-go-btn" onclick="openOfflineScreen()">📶 สัญญาณช้า? เข้าโหมดจดออฟไลน์เลย</button>
+    <button type="button" class="slow-close-btn" onclick="dismissSlowSignalBar()" title="ปิด">✕</button>
+  </div>
 
   <!-- หน้าจดด่วนออฟไลน์ (สถานการณ์ B: โหมดเครื่องบิน / เดินป่า) -->
   <div id="offlineScreen" class="hidden">
@@ -246,7 +274,7 @@
         </button>
       </div>
       <div class="off-notice">
-        <strong>กำลังใช้งานแบบออฟไลน์:</strong> สามารถบันทึกรายการใหม่และแนบรูปสลิปพักไว้ในเครื่องได้ปกติ (ยังไม่สามารถดูประวัติเก่าหรือแก้ไขรายการเดิมได้) ระบบจะซิงก์ขึ้น Google Sheets อัตโนมัติทันทีที่มีสัญญาณ
+        <strong>กำลังใช้งานแบบออฟไลน์:</strong> บันทึกรายการใหม่และแนบรูปสลิปพักไว้ในเครื่องได้ปกติ ระบบจะซิงก์ขึ้น Google Sheets อัตโนมัติทันทีที่มีสัญญาณ
       </div>
 
       <div class="off-card">
@@ -261,10 +289,15 @@
           <input type="number" id="offAmount" inputmode="decimal" step="any" placeholder="0" class="off-input off-amt-input">
         </div>
 
-        <div>
+        <div class="off-combo">
           <label class="off-label">รายการ (ITEM_NAME) *</label>
-          <input type="text" id="offItemName" list="offItemsDatalist" placeholder="เช่น อาหาร, น้ำดื่ม, ค่าเข้าอุทยาน..." oninput="onOffItemInput(this.value)" class="off-input">
-          <datalist id="offItemsDatalist"></datalist>
+          <div style="position:relative;">
+            <input type="text" id="offItemName" autocomplete="off" placeholder="เลือกหรือพิมพ์ชื่อรายการ..."
+              onfocus="openOffItemDd(false)" oninput="onOffItemInput(this.value)"
+              class="off-input" style="padding-right:42px;">
+            <button type="button" class="off-combo-btn" onclick="toggleOffItemDd()">▼</button>
+          </div>
+          <div id="offItemDdMenu" class="off-dd-menu hidden"></div>
         </div>
 
         <div>
@@ -277,15 +310,25 @@
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div>
+          <div class="off-combo">
             <label class="off-label">บัญชี / บัตร (NOTE1)</label>
-            <input type="text" id="offNote1" list="offAccDatalist" value="MAKE" placeholder="MAKE / CASH" class="off-input">
-            <datalist id="offAccDatalist"></datalist>
+            <div style="position:relative;">
+              <input type="text" id="offNote1" autocomplete="off" value="MAKE" placeholder="MAKE / CASH"
+                onfocus="openOffAccDd(false)" oninput="openOffAccDd(true)"
+                class="off-input" style="padding-right:38px;">
+              <button type="button" class="off-combo-btn" onclick="toggleOffAccDd()">▼</button>
+            </div>
+            <div id="offAccDdMenu" class="off-dd-menu hidden"></div>
           </div>
           <div>
             <label class="off-label">แท็ก / หมายเหตุ (NOTE3)</label>
             <input type="text" id="offNote3" placeholder="#ทริป..." class="off-input">
           </div>
+        </div>
+
+        <div>
+          <label class="off-label">หมวดหมู่ (CATEGORY)</label>
+          <select id="offCatSelect" class="off-input" onchange="onOffCatChange(this.value)"></select>
         </div>
 
         <div>
@@ -441,23 +484,42 @@
       'เช็กอินวินัยการเงินประจำวัน'
     ];
 
-    let isUnlocked = false;
-    let hiddenAt = 0;
+    const FALLBACK_KIT = {
+      topItems: [
+        { name: 'อาหาร', type: 'รายจ่าย', channel: 'บัญชีธนาคาร', note1: 'MAKE', cat1: 'Food and beverages', cat2: '04) Food and beverages' },
+        { name: 'น้ำดื่ม / กาแฟ', type: 'รายจ่าย', channel: 'บัญชีธนาคาร', note1: 'MAKE', cat1: 'Food and beverages', cat2: '04) Food and beverages' },
+        { name: 'BTS', type: 'รายจ่าย', channel: 'เครดิต', note1: 'UOB ONE', cat1: 'Travel', cat2: '05) Travel' },
+        { name: 'จ่าย 7-11', type: 'รายจ่าย', channel: 'บัญชีธนาคาร', note1: 'TRUE', cat1: 'Food and beverages', cat2: '04) Food and beverages' },
+        { name: 'เติมน้ำมัน', type: 'รายจ่าย', channel: 'เครดิต', note1: 'KRUNGSRI VISA PLATINUM', cat1: 'Travel', cat2: '05) Travel' },
+        { name: 'ท่องเที่ยว', type: 'รายจ่าย', channel: 'เงินสด', note1: 'CASH', cat1: 'Tourism', cat2: '06) Tourism' }
+      ],
+      accountsByChannel: {
+        'บัญชีธนาคาร': [{ name: 'MAKE' }, { name: 'UOB' }, { name: 'KBANK' }, { name: 'TRUE' }, { name: 'LINEPAY' }, { name: 'SCB' }],
+        'เครดิต': [{ name: 'UOB ONE' }, { name: 'KRUNGSRI VISA PLATINUM' }, { name: 'CENTRAL THE1 RED' }, { name: 'SCB KING POWER' }],
+        'เงินสด': [{ name: 'CASH' }]
+      },
+      categories: [
+        { cat1: 'Food and beverages', cat2: '04) Food and beverages' },
+        { cat1: 'Travel', cat2: '05) Travel' },
+        { cat1: 'Tourism', cat2: '06) Tourism' },
+        { cat1: 'Health Care', cat2: '09) Health' },
+        { cat1: 'Miscellaneous', cat2: '14) Miscellaneous' },
+        { cat1: 'Income', cat2: '00) Income' },
+        { cat1: 'Saving', cat2: '19) Saving' }
+      ]
+    };
+
+    let isUnlocked = false, hiddenAt = 0;
     let splashRaf = null, splashTimer = null, splashHideTimer = null;
     let isPreviewing = false, draftCfg = null;
-    let iframeReady = false, slowSignalTimer = null;
+    let iframeReady = false, bridgeSource = null, slowSignalTimer = null;
 
-    // Offline Form State
-    let offState = { type: 'รายจ่าย', channel: 'บัญชีธนาคาร', pic1: '', pic2: '', cat1: '', cat2: '' };
+    let offState = { type: 'รายจ่าย', channel: 'บัญชีธนาคาร', pic1: '', pic2: '', cat1: 'Food and beverages', cat2: '04) Food and beverages' };
 
-    // ==================== SERVICE WORKER REGISTER ====================
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
     }
 
-    // ==================== OFFLINE STORAGE & BRIDGE ====================
     function loadOffQueue() {
       try { const a = JSON.parse(localStorage.getItem(KEY_OFF_QUEUE) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
     }
@@ -467,12 +529,20 @@
       }
     }
     function loadOffKit() {
-      try { return JSON.parse(localStorage.getItem(KEY_OFF_KIT) || '{}') || {}; } catch (e) { return {}; }
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY_OFF_KIT) || '{}') || {};
+        return {
+          activeTrip: saved.activeTrip || '',
+          defaultItem: saved.defaultItem || 'อาหาร',
+          topItems: (Array.isArray(saved.topItems) && saved.topItems.length > 0) ? saved.topItems : FALLBACK_KIT.topItems,
+          accountsByChannel: (saved.accountsByChannel && Object.keys(saved.accountsByChannel).length > 0) ? saved.accountsByChannel : FALLBACK_KIT.accountsByChannel,
+          categories: (Array.isArray(saved.categories) && saved.categories.length > 0) ? saved.categories : FALLBACK_KIT.categories
+        };
+      } catch (e) { return FALLBACK_KIT; }
     }
     function showOffToast(msg) {
       const el = document.getElementById('offToast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
+      el.textContent = msg; el.classList.remove('hidden');
       clearTimeout(window._offToastT);
       window._offToastT = setTimeout(() => el.classList.add('hidden'), 2800);
     }
@@ -484,14 +554,16 @@
       const d = new Date(), p = n => String(n).padStart(2, '0');
       return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
     }
+    function dismissSlowSignalBar() {
+      clearTimeout(slowSignalTimer);
+      document.getElementById('slowSignalBar').classList.add('hidden');
+    }
 
     function sendQueueToIframeIfReady() {
       const q = loadOffQueue();
-      const frame = document.getElementById('appFrame');
-      if (iframeReady && q.length > 0 && frame && frame.contentWindow) {
-        try {
-          frame.contentWindow.postMessage({ type: 'FM_IMPORT_WRAPPER_QUEUE', items: q }, '*');
-        } catch (e) {}
+      const target = bridgeSource || (document.getElementById('appFrame') && document.getElementById('appFrame').contentWindow);
+      if (iframeReady && q.length > 0 && target) {
+        try { target.postMessage({ type: 'FM_IMPORT_WRAPPER_QUEUE', items: q }, '*'); } catch (e) {}
       }
     }
 
@@ -500,8 +572,8 @@
       if (!data || typeof data !== 'object') return;
       if (data.type === 'FM_BRIDGE_READY') {
         iframeReady = true;
-        clearTimeout(slowSignalTimer);
-        document.getElementById('slowSignalBar').classList.add('hidden');
+        bridgeSource = event.source || bridgeSource;
+        dismissSlowSignalBar();
         sendQueueToIframeIfReady();
       } else if (data.type === 'FM_SYNC_OFFLINE_KIT' && data.kit) {
         try { localStorage.setItem(KEY_OFF_KIT, JSON.stringify(data.kit)); } catch (e) {}
@@ -513,6 +585,97 @@
       }
     });
 
+    // ==================== OFFLINE DROPDOWNS (ITEM, NOTE1, CATEGORY) ====================
+    function escHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function populateOffCatSelect() {
+      const kit = loadOffKit();
+      const sel = document.getElementById('offCatSelect');
+      sel.innerHTML = kit.categories.map(c =>
+        `<option value="${escHtml(c.cat1)}" data-cat2="${escHtml(c.cat2)}">${escHtml(c.cat1)}</option>`
+      ).join('');
+      if (offState.cat1) sel.value = offState.cat1;
+    }
+    function onOffCatChange(val) {
+      offState.cat1 = val;
+      const sel = document.getElementById('offCatSelect');
+      const opt = sel.options[sel.selectedIndex];
+      offState.cat2 = (opt && opt.dataset.cat2) || '14) Miscellaneous';
+    }
+    function toggleOffItemDd() {
+      const m = document.getElementById('offItemDdMenu');
+      if (m.classList.contains('hidden')) openOffItemDd(false); else m.classList.add('hidden');
+    }
+    function openOffItemDd(filter) {
+      document.getElementById('offAccDdMenu').classList.add('hidden');
+      const kit = loadOffKit();
+      const q = filter ? document.getElementById('offItemName').value.trim().toLowerCase() : '';
+      const list = (kit.topItems || []).filter(it => !q || String(it.name || '').toLowerCase().includes(q)).slice(0, 40);
+      const m = document.getElementById('offItemDdMenu');
+      if (list.length === 0) { m.classList.add('hidden'); return; }
+      m.innerHTML = list.map((it, idx) => `
+        <button type="button" class="off-dd-opt" onclick="pickOffItem(${idx}, ${filter ? 'true' : 'false'})">
+          <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(it.name)}</span>
+          <span style="font-size:10.5px;color:#94A3B8;flex-shrink:0;">${escHtml(it.note1 || it.cat1 || '')}</span>
+        </button>`).join('');
+      window._offFilteredItems = list;
+      m.classList.remove('hidden');
+    }
+    function pickOffItem(idx) {
+      const it = (window._offFilteredItems || [])[idx];
+      if (!it) return;
+      document.getElementById('offItemName').value = it.name;
+      document.getElementById('offItemDdMenu').classList.add('hidden');
+      if (it.type) setOffType(it.type);
+      if (it.channel) setOffChannel(it.channel, false);
+      if (it.note1) document.getElementById('offNote1').value = it.note1;
+      if (it.cat1) {
+        offState.cat1 = it.cat1; offState.cat2 = it.cat2 || '14) Miscellaneous';
+        const sel = document.getElementById('offCatSelect');
+        if (sel) sel.value = it.cat1;
+      }
+    }
+    function onOffItemInput(val) {
+      openOffItemDd(true);
+      const kit = loadOffKit();
+      const hit = (kit.topItems || []).find(it => String(it.name || '').toLowerCase() === String(val || '').trim().toLowerCase());
+      if (hit) {
+        if (hit.channel) setOffChannel(hit.channel, false);
+        if (hit.note1) document.getElementById('offNote1').value = hit.note1;
+        if (hit.cat1) { offState.cat1 = hit.cat1; offState.cat2 = hit.cat2 || '14) Miscellaneous'; document.getElementById('offCatSelect').value = hit.cat1; }
+      }
+    }
+    function toggleOffAccDd() {
+      const m = document.getElementById('offAccDdMenu');
+      if (m.classList.contains('hidden')) openOffAccDd(false); else m.classList.add('hidden');
+    }
+    function openOffAccDd(filter) {
+      document.getElementById('offItemDdMenu').classList.add('hidden');
+      const kit = loadOffKit();
+      const q = filter ? document.getElementById('offNote1').value.trim().toLowerCase() : '';
+      const raw = (kit.accountsByChannel && kit.accountsByChannel[offState.channel]) || [];
+      const list = raw.filter(a => !q || String(a.name || '').toLowerCase().includes(q));
+      const m = document.getElementById('offAccDdMenu');
+      if (list.length === 0) { m.classList.add('hidden'); return; }
+      m.innerHTML = list.map((a, idx) => `
+        <button type="button" class="off-dd-opt" onclick="pickOffAcc(${idx})">
+          <span style="font-weight:600;">${escHtml(a.name)}</span>
+        </button>`).join('');
+      window._offFilteredAccs = list;
+      m.classList.remove('hidden');
+    }
+    function pickOffAcc(idx) {
+      const a = (window._offFilteredAccs || [])[idx];
+      if (!a) return;
+      document.getElementById('offNote1').value = a.name;
+      document.getElementById('offAccDdMenu').classList.add('hidden');
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.off-combo')) {
+        document.getElementById('offItemDdMenu').classList.add('hidden');
+        document.getElementById('offAccDdMenu').classList.add('hidden');
+      }
+    });
+
     function setOffType(t) {
       offState.type = t;
       ['รายจ่าย', 'รายรับ', 'ย้ายเงิน'].forEach(k => {
@@ -520,31 +683,16 @@
         b.className = 'off-pill' + (k === t ? (t === 'รายจ่าย' ? ' act-exp' : (t === 'รายรับ' ? ' act-inc' : ' act-trf')) : '');
       });
     }
-    function setOffChannel(ch) {
+    function setOffChannel(ch, autoFillAcc = true) {
       offState.channel = ch;
       ['บัญชีธนาคาร', 'เครดิต', 'เงินสด'].forEach(k => {
         document.getElementById('offCh-' + k).className = 'off-pill' + (k === ch ? ' act-ch' : '');
       });
-      const kit = loadOffKit();
-      const accs = (kit.accountsByChannel && kit.accountsByChannel[ch]) || [];
-      const dl = document.getElementById('offAccDatalist');
-      dl.innerHTML = accs.map(a => `<option value="${String(a.name || '').replace(/"/g, '&quot;')}"></option>`).join('');
-      if (ch === 'เงินสด') document.getElementById('offNote1').value = 'CASH';
-      else if (accs[0] && accs[0].name) document.getElementById('offNote1').value = accs[0].name;
-    }
-    function onOffItemInput(val) {
-      const kit = loadOffKit();
-      const clean = String(val || '').trim().toLowerCase();
-      const hit = (kit.topItems || []).find(it => String(it.name || '').toLowerCase() === clean);
-      if (hit) {
-        if (hit.type) setOffType(hit.type);
-        if (hit.channel) setOffChannel(hit.channel);
-        if (hit.note1) document.getElementById('offNote1').value = hit.note1;
-        offState.cat1 = hit.cat1 || '';
-        offState.cat2 = hit.cat2 || '';
-      } else {
-        offState.cat1 = '';
-        offState.cat2 = '';
+      if (autoFillAcc) {
+        const kit = loadOffKit();
+        const accs = (kit.accountsByChannel && kit.accountsByChannel[ch]) || [];
+        if (ch === 'เงินสด') document.getElementById('offNote1').value = 'CASH';
+        else if (accs[0] && accs[0].name) document.getElementById('offNote1').value = accs[0].name;
       }
     }
     function handleOffImg(slot, inputEl) {
@@ -554,14 +702,9 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const maxSide = 900;
-          let w = img.width, h = img.height;
-          if (w > maxSide || h > maxSide) {
-            const r = Math.min(maxSide / w, maxSide / h);
-            w = Math.round(w * r); h = Math.round(h * r);
-          }
-          const c = document.createElement('canvas');
-          c.width = w; c.height = h;
+          const maxSide = 900; let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) { const r = Math.min(maxSide / w, maxSide / h); w = Math.round(w * r); h = Math.round(h * r); }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
           c.getContext('2d').drawImage(img, 0, 0, w, h);
           const dataUrl = c.toDataURL('image/jpeg', 0.72);
           offState['pic' + slot] = dataUrl;
@@ -597,8 +740,8 @@
         NOTE3: document.getElementById('offNote3').value.trim(),
         PIC1_DATA: offState.pic1 || '',
         PIC2_DATA: offState.pic2 || '',
-        CATEGORY_NAME1: offState.cat1 || '',
-        CATEGORY_NAME2: offState.cat2 || ''
+        CATEGORY_NAME1: offState.cat1 || 'Miscellaneous',
+        CATEGORY_NAME2: offState.cat2 || '14) Miscellaneous'
       };
       const q = loadOffQueue();
       q.unshift(item);
@@ -609,8 +752,7 @@
       showOffToast(`บันทึกพักไว้แล้ว: "${name}" ฿${amt.toLocaleString()}`);
     }
     function deleteOfflineEntry(id) {
-      const remain = loadOffQueue().filter(x => String(x.ITEM_ID) !== String(id));
-      saveOffQueue(remain);
+      saveOffQueue(loadOffQueue().filter(x => String(x.ITEM_ID) !== String(id)));
       renderOfflineQueueList();
     }
     function renderOfflineQueueList() {
@@ -628,10 +770,10 @@
           <div class="off-q-item">
             <div style="min-width:0;flex:1;">
               <div style="font-size:13px;font-weight:700;color:#FFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                ${it.ITEM_NAME} ${pics > 0 ? '<span style="font-size:10px;color:#34D399;">📷' + pics + '</span>' : ''}
+                ${escHtml(it.ITEM_NAME)} ${pics > 0 ? '<span style="font-size:10px;color:#34D399;">📷' + pics + '</span>' : ''}
               </div>
               <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">
-                ${String(it.TXN_DATE || '').slice(0, 16)} • ${it.NOTE1 || it.CHANNEL}${it.NOTE3 ? ' • ' + it.NOTE3 : ''}
+                ${String(it.TXN_DATE || '').slice(0, 16)} • ${escHtml(it.NOTE1 || it.CHANNEL)}${it.CATEGORY_NAME1 ? ' • ' + escHtml(it.CATEGORY_NAME1) : ''}
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
@@ -643,37 +785,27 @@
       }).join('');
     }
     function openOfflineScreen() {
-      clearTimeout(slowSignalTimer);
-      document.getElementById('slowSignalBar').classList.add('hidden');
+      dismissSlowSignalBar();
       stopSplashImmediate();
       const kit = loadOffKit();
-      const dl = document.getElementById('offItemsDatalist');
-      dl.innerHTML = (kit.topItems || []).map(it => `<option value="${String(it.name || '').replace(/"/g, '&quot;')}"></option>`).join('');
+      populateOffCatSelect();
       if (!document.getElementById('offItemName').value && kit.defaultItem) {
         document.getElementById('offItemName').value = kit.defaultItem;
         onOffItemInput(kit.defaultItem);
       }
-      if (kit.activeTrip) {
-        document.getElementById('offNote3').value = kit.activeTrip;
-      }
-      setOffChannel(offState.channel || 'บัญชีธนาคาร');
+      if (kit.activeTrip) document.getElementById('offNote3').value = kit.activeTrip;
+      setOffChannel(offState.channel || 'บัญชีธนาคาร', false);
       document.getElementById('offOnlineReadyBar').classList.toggle('hidden', !navigator.onLine);
       renderOfflineQueueList();
       document.getElementById('offlineScreen').classList.remove('hidden');
     }
     function tryEnterMainApp() {
-      if (!navigator.onLine) {
-        showOffToast('ยังไม่มีสัญญาณอินเทอร์เน็ตครับ');
-        return;
-      }
+      if (!navigator.onLine) { showOffToast('ยังไม่มีสัญญาณอินเทอร์เน็ตครับ'); return; }
       document.getElementById('offlineScreen').classList.add('hidden');
       iframeReady = false;
       const frame = document.getElementById('appFrame');
       const savedUrl = localStorage.getItem(KEY_URL);
-      if (savedUrl) {
-        frame.src = savedUrl;
-        frame.style.display = 'block';
-      }
+      if (savedUrl) { frame.src = savedUrl; frame.style.display = 'block'; }
       startSlowSignalWatch();
     }
     function startSlowSignalWatch() {
@@ -683,12 +815,14 @@
         if (!iframeReady && isUnlocked && document.getElementById('offlineScreen').classList.contains('hidden')) {
           document.getElementById('slowSignalBar').classList.remove('hidden');
         }
-      }, 4000);
+      }, 4500);
     }
 
+    document.getElementById('appFrame').addEventListener('load', () => {
+      if (navigator.onLine) dismissSlowSignalBar();
+    });
     window.addEventListener('online', () => {
-      const offEl = document.getElementById('offlineScreen');
-      if (offEl && !offEl.classList.contains('hidden')) {
+      if (!document.getElementById('offlineScreen').classList.contains('hidden')) {
         document.getElementById('offOnlineReadyBar').classList.remove('hidden');
       }
     });
@@ -696,7 +830,7 @@
       document.getElementById('offOnlineReadyBar').classList.add('hidden');
     });
 
-    // ==================== CORE WRAPPER + SPLASH (เดิม 100%) ====================
+    // ==================== CORE WRAPPER + SPLASH ====================
     function loadSplashCfg() {
       try { const raw = localStorage.getItem(KEY_SPLASH); if (raw) return { ...DEFAULT_SPLASH_CFG, ...JSON.parse(raw) }; } catch (e) {}
       return { ...DEFAULT_SPLASH_CFG };
@@ -712,19 +846,13 @@
     function preloadIframe() {
       const frame = document.getElementById('appFrame');
       const savedUrl = localStorage.getItem(KEY_URL);
-      if (savedUrl && frame.src !== savedUrl) {
-        iframeReady = false;
-        frame.src = savedUrl;
-      }
+      if (savedUrl && frame.src !== savedUrl) { iframeReady = false; frame.src = savedUrl; }
       frame.style.display = 'block';
     }
     function openIframeWithSplash() {
       showScreen(null);
       isUnlocked = true;
-      if (!navigator.onLine) {
-        openOfflineScreen();
-        return;
-      }
+      if (!navigator.onLine) { openOfflineScreen(); return; }
       document.getElementById('offlineScreen').classList.add('hidden');
       preloadIframe();
       startSlowSignalWatch();
@@ -744,64 +872,36 @@
       return chosen;
     }
     function getDayProgress() {
-      const now = new Date();
-      const start = new Date(now.getFullYear(), 0, 0);
-      const dayOfYear = Math.floor((now - start) / 86400000);
-      const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
-      const totalDays = isLeap(now.getFullYear()) ? 366 : 365;
+      const now = new Date(), start = new Date(now.getFullYear(), 0, 0), dayOfYear = Math.floor((now - start) / 86400000);
+      const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0), totalDays = isLeap(now.getFullYear()) ? 366 : 365;
       return { dayOfYear, totalDays, pct: Math.min(100, Math.round((dayOfYear / totalDays) * 100)) };
     }
     function stopSplashImmediate() {
       if (splashRaf) { cancelAnimationFrame(splashRaf); splashRaf = null; }
-      clearTimeout(splashTimer); splashTimer = null;
-      clearTimeout(splashHideTimer); splashHideTimer = null;
-      const sp = document.getElementById('splashScreen');
-      sp.classList.add('hidden'); sp.classList.remove('fade-out'); isPreviewing = false;
+      clearTimeout(splashTimer); splashTimer = null; clearTimeout(splashHideTimer); splashHideTimer = null;
+      const sp = document.getElementById('splashScreen'); sp.classList.add('hidden'); sp.classList.remove('fade-out'); isPreviewing = false;
     }
     function finishSplash(fast) {
       if (splashRaf) { cancelAnimationFrame(splashRaf); splashRaf = null; }
       clearTimeout(splashTimer); splashTimer = null;
       const sp = document.getElementById('splashScreen');
       if (sp.classList.contains('hidden')) return;
-      sp.style.transitionDuration = fast ? '0.18s' : '0.34s';
-      sp.classList.add('fade-out');
+      sp.style.transitionDuration = fast ? '0.18s' : '0.34s'; sp.classList.add('fade-out');
       clearTimeout(splashHideTimer);
-      splashHideTimer = setTimeout(() => {
-        sp.classList.add('hidden'); sp.classList.remove('fade-out'); sp.style.transitionDuration = ''; isPreviewing = false;
-      }, fast ? 190 : 350);
+      splashHideTimer = setTimeout(() => { sp.classList.add('hidden'); sp.classList.remove('fade-out'); sp.style.transitionDuration = ''; isPreviewing = false; }, fast ? 190 : 350);
     }
     function skipSplash() { finishSplash(true); }
     function playSplash(theme, cfg, preview) {
-      stopSplashImmediate();
-      isPreviewing = !!preview;
-      const sp = document.getElementById('splashScreen');
-      const stage = document.getElementById('splashStage');
-      const brand = document.getElementById('splashBrand');
-      const sub = document.getElementById('splashSub');
+      stopSplashImmediate(); isPreviewing = !!preview;
+      const sp = document.getElementById('splashScreen'), stage = document.getElementById('splashStage'), brand = document.getElementById('splashBrand'), sub = document.getElementById('splashSub');
       stage.innerHTML = ''; brand.className = 'splash-brand'; sub.className = 'splash-sub'; brand.style.display = 'block';
       sp.classList.remove('hidden', 'fade-out');
-      const duration = Math.max(1200, Number(cfg.duration) || 2200);
-      const customMotto = (cfg.motto || '').trim();
-      if (theme === 'squirrel') {
-        sub.textContent = customMotto || 'เก็บเล็กผสมน้อย • ทุกบาทมีค่า';
-        if (cfg.squirrelStyle === 'pixel') runSquirrelPixel(stage, duration); else runSquirrelMonoline(stage, duration);
-        requestAnimationFrame(() => { brand.classList.add('in'); sub.classList.add('in'); });
-      } else if (theme === 'vault') {
-        sub.textContent = customMotto || 'Personal Finance OS';
-        runPulseVault(stage, duration);
-        setTimeout(() => { brand.classList.add('in'); sub.classList.add('in'); }, 180);
-      } else if (theme === 'orbit') {
-        sub.textContent = customMotto || 'การเงินครบทุกมิติ ในที่เดียว';
-        runOrbitAllInOne(stage, duration);
-        setTimeout(() => { brand.classList.add('in'); sub.classList.add('in'); }, 350);
-      } else if (theme === 'consistency') {
-        sub.textContent = customMotto || CONSISTENCY_QUOTES[new Date().getDate() % CONSISTENCY_QUOTES.length];
-        runConsistencyCounter(stage, duration);
-        setTimeout(() => { brand.classList.add('in'); sub.classList.add('in'); }, 200);
-      } else if (theme === 'timeofday') {
-        brand.style.display = 'none';
-        runTimeOfDay(stage, sub, customMotto);
-      }
+      const duration = Math.max(1200, Number(cfg.duration) || 2200), customMotto = (cfg.motto || '').trim();
+      if (theme === 'squirrel') { sub.textContent = customMotto || 'เก็บเล็กผสมน้อย • ทุกบาทมีค่า'; if (cfg.squirrelStyle === 'pixel') runSquirrelPixel(stage, duration); else runSquirrelMonoline(stage, duration); requestAnimationFrame(() => { brand.classList.add('in'); sub.classList.add('in'); }); }
+      else if (theme === 'vault') { sub.textContent = customMotto || 'Personal Finance OS'; runPulseVault(stage, duration); setTimeout(() => { brand.classList.add('in'); sub.classList.add('in'); }, 180); }
+      else if (theme === 'orbit') { sub.textContent = customMotto || 'การเงินครบทุกมิติ ในที่เดียว'; runOrbitAllInOne(stage, duration); setTimeout(() => { brand.classList.add('in'); sub.classList.add('in'); }, 350); }
+      else if (theme === 'consistency') { sub.textContent = customMotto || CONSISTENCY_QUOTES[new Date().getDate() % CONSISTENCY_QUOTES.length]; runConsistencyCounter(stage, duration); setTimeout(() => { brand.classList.add('in'); sub.classList.add('in'); }, 200); }
+      else if (theme === 'timeofday') { brand.style.display = 'none'; runTimeOfDay(stage, sub, customMotto); }
       splashTimer = setTimeout(() => finishSplash(false), duration);
     }
     function runSquirrelMonoline(stage, duration) {
@@ -810,13 +910,11 @@
       const mL1 = document.getElementById('momLeg1'), mL2 = document.getElementById('momLeg2'), bL1 = document.getElementById('babyLeg1'), bL2 = document.getElementById('babyLeg2');
       const animDur = Math.max(1300, duration - 120), startTs = performance.now(), coinDropX = 166, groundY = 115;
       function tick(now) {
-        const p = Math.min(1, (now - startTs) / animDur);
-        const momX = 88 + p * 195, momStep = Math.sin(p * Math.PI * 16), momBob = Math.abs(momStep) * 3.2;
+        const p = Math.min(1, (now - startTs) / animDur), momX = 88 + p * 195, momStep = Math.sin(p * Math.PI * 16), momBob = Math.abs(momStep) * 3.2;
         mom.setAttribute('transform', `translate(${momX.toFixed(1)}, ${(groundY - momBob).toFixed(1)})`);
-        mL1.setAttribute('d', `M-4,-3 L${(-6 + momStep * 4).toFixed(1)},3`);
-        mL2.setAttribute('d', `M7,-3 L${(9 - momStep * 4).toFixed(1)},3`);
+        mL1.setAttribute('d', `M-4,-3 L${(-6 + momStep * 4).toFixed(1)},3`); mL2.setAttribute('d', `M7,-3 L${(9 - momStep * 4).toFixed(1)},3`);
         let babyX, babyBob = 0, babyRot = 0, bStep = 0;
-        if (p < 0.44) { const u = p / 0.44; babyX = 32 + u * (coinDropX - 24 - 32); bStep = Math.sin(p * Math.PI * 18); babyBob = Math.abs(bStep) * 2.8; }
+        if (p < 0.44) { const u = p / 0.44; babyX = 32 + u * (coinDropX - 56); bStep = Math.sin(p * Math.PI * 18); babyBob = Math.abs(bStep) * 2.8; }
         else if (p < 0.68) { const u = (p - 0.44) / 0.24; babyX = coinDropX - 24 + Math.min(1, u * 2) * 8; const bend = Math.sin(u * Math.PI); babyRot = bend * 24; babyBob = -bend * 1.5; }
         else { const u = (p - 0.68) / 0.32; babyX = (coinDropX - 16) + (1 - Math.pow(1 - u, 1.4)) * 116; bStep = Math.sin(u * Math.PI * 12); babyBob = Math.abs(bStep) * 4.2; }
         baby.setAttribute('transform', `translate(${babyX.toFixed(1)}, ${(groundY - babyBob).toFixed(1)}) rotate(${babyRot.toFixed(1)})`);
@@ -934,10 +1032,8 @@
             timeout: 60000
           }
         });
-        localStorage.setItem(KEY_URL, rawUrl);
-        localStorage.setItem(KEY_CRED, bufToB64(cred.rawId));
-        msg.textContent = '';
-        openIframeWithSplash();
+        localStorage.setItem(KEY_URL, rawUrl); localStorage.setItem(KEY_CRED, bufToB64(cred.rawId));
+        msg.textContent = ''; openIframeWithSplash();
       } catch (err) { msg.style.color = '#F87171'; msg.textContent = 'ตั้งค่า Face ID ไม่สำเร็จ (ลองกดยืนยันใหม่อีกครั้ง)'; }
     }
     async function unlockApp() {
@@ -953,8 +1049,7 @@
             userVerification: 'required', timeout: 60000
           }
         });
-        msg.textContent = '';
-        openIframeWithSplash();
+        msg.textContent = ''; openIframeWithSplash();
       } catch (err) { msg.style.color = '#F87171'; msg.textContent = 'ยกเลิกหรือสแกนไม่ผ่าน — แตะหน้าจอเพื่อลองใหม่'; }
     }
     function resetAll() {
@@ -967,7 +1062,7 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') hiddenAt = Date.now();
       else if (document.visibilityState === 'visible' && isUnlocked && hiddenAt && (Date.now() - hiddenAt > GRACE_MS)) {
-        isUnlocked = false; stopSplashImmediate(); document.getElementById('offlineScreen').classList.add('hidden'); showScreen('lockScreen');
+        isUnlocked = false; stopSplashImmediate(); dismissSlowSignalBar(); document.getElementById('offlineScreen').classList.add('hidden'); showScreen('lockScreen');
       }
     });
     window.addEventListener('load', () => {
