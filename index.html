@@ -48,264 +48,283 @@
       font-size: 16px; font-weight: 700; cursor: pointer; touch-action: manipulation;
     }
     .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
-    .status-msg {
-      margin-top: 14px; font-size: 13px; color: #F87171; min-height: 20px;
-    }
+    .status-msg { margin-top: 14px; font-size: 13px; color: #F87171; min-height: 20px; }
     .reset-link {
       position: fixed; bottom: max(28px, env(safe-area-inset-bottom));
       font-size: 12px; color: #64748B; background: none; border: none;
       text-decoration: underline; cursor: pointer; padding: 8px 16px;
     }
-
-    /* ปุ่มตั้งค่าหน้าต้อนรับมุมบนขวาของหน้า Face ID */
     .settings-trigger {
-      position: fixed;
-      top: max(18px, calc(env(safe-area-inset-top) + 10px));
-      right: 18px;
-      z-index: 55;
-      width: 40px; height: 40px; border-radius: 13px;
+      position: fixed; top: max(18px, calc(env(safe-area-inset-top) + 10px)); right: 18px;
+      z-index: 55; width: 40px; height: 40px; border-radius: 13px;
       border: 1px solid #1E293B; background: rgba(17, 24, 39, 0.85);
-      color: #94A3B8; font-size: 18px;
-      display: flex; align-items: center; justify-content: center;
+      color: #94A3B8; font-size: 18px; display: flex; align-items: center; justify-content: center;
       cursor: pointer; touch-action: manipulation;
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.15s, border-color 0.2s, color 0.2s;
     }
     .settings-trigger:active { transform: scale(0.92); color: #10B981; border-color: #10B981; }
 
-    /* ==================== SPLASH SCREEN ==================== */
+    /* ==================== SLOW SIGNAL FLOATING BUTTON ==================== */
+    #slowSignalBar {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px));
+      z-index: 75; display: flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(245, 158, 11, 0.6);
+      color: #FDE68A; font-size: 13px; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.65); cursor: pointer;
+    }
+
+    /* ==================== OFFLINE QUICK ENTRY SCREEN (V12.3) ==================== */
+    #offlineScreen {
+      position: fixed; inset: 0; z-index: 60; background: #090D16;
+      display: flex; flex-direction: column;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+    .off-header {
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid #1E293B; background: #0D1322; flex-shrink: 0;
+    }
+    .off-body {
+      flex: 1; overflow-y: auto; padding: 14px 16px 24px;
+      max-width: 440px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .off-notice {
+      padding: 10px 12px; border-radius: 14px; font-size: 11.5px; line-height: 1.45;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #FDE68A;
+    }
+    .off-online-banner {
+      padding: 10px 12px; border-radius: 14px; font-size: 12px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.55); color: #6EE7B7;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .off-card {
+      background: #111827; border: 1px solid #1E293B; border-radius: 18px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .off-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .off-pill {
+      padding: 8px 4px; border-radius: 10px; border: 1px solid #1E293B;
+      background: #0F172A; color: #94A3B8; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-align: center;
+    }
+    .off-pill.act-exp { background: #F43F5E; color: #FFF; border-color: #F43F5E; }
+    .off-pill.act-inc { background: #10B981; color: #052E16; border-color: #10B981; }
+    .off-pill.act-trf { background: #38BDF8; color: #082F49; border-color: #38BDF8; }
+    .off-pill.act-ch { background: rgba(16, 185, 129, 0.2); color: #34D399; border-color: #10B981; }
+    .off-label { font-size: 11px; color: #94A3B8; margin-bottom: 4px; display: block; }
+    .off-input {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid #334155; background: #090D16; color: #F8FAFC;
+      font-size: 14px; outline: none;
+    }
+    .off-input:focus { border-color: #10B981; }
+    .off-amt-input { font-size: 24px; font-weight: 700; padding: 8px 12px; }
+    .off-pic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .off-pic-btn {
+      padding: 10px; border-radius: 12px; border: 1px dashed #334155;
+      background: #090D16; color: #94A3B8; font-size: 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .off-pic-prev {
+      position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #334155;
+      height: 76px; background: #000; display: flex; align-items: center; justify-content: center;
+    }
+    .off-pic-prev img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .off-pic-rm {
+      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 99px;
+      border: none; background: rgba(0,0,0,0.8); color: #FFF; font-size: 11px; cursor: pointer;
+    }
+    .off-q-item {
+      background: #0F172A; border: 1px solid #1E293B; border-radius: 14px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .off-toast {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+      z-index: 90; padding: 10px 16px; border-radius: 14px;
+      background: #1E293B; border: 1px solid #10B981; color: #FFF; font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6); max-width: 90vw; text-align: center;
+    }
+
+    /* ==================== SPLASH SCREEN (เดิม 100%) ==================== */
     #splashScreen {
       position: fixed; inset: 0; z-index: 80;
       background: radial-gradient(circle at 50% 42%, #0F172A 0%, #090D16 68%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 28px 24px;
-      opacity: 1; transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 28px 24px; opacity: 1; transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       user-select: none; -webkit-user-select: none; cursor: pointer;
     }
     #splashScreen.fade-out { opacity: 0; pointer-events: none; }
-    .splash-stage {
-      width: 100%; max-width: 340px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 220px; position: relative;
-    }
-    .splash-brand {
-      margin-top: 22px; font-size: 18px; font-weight: 700; letter-spacing: 0.6px;
-      color: #F8FAFC; opacity: 0; transform: translateY(8px);
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .splash-stage { width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px; position: relative; }
+    .splash-brand { margin-top: 22px; font-size: 18px; font-weight: 700; letter-spacing: 0.6px; color: #F8FAFC; opacity: 0; transform: translateY(8px); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .splash-brand span { color: #10B981; }
-    .splash-sub {
-      margin-top: 6px; font-size: 12.5px; color: #94A3B8; letter-spacing: 0.2px;
-      min-height: 18px; opacity: 0; transform: translateY(6px);
-      transition: opacity 0.45s ease 0.12s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
-    }
+    .splash-sub { margin-top: 6px; font-size: 12.5px; color: #94A3B8; letter-spacing: 0.2px; min-height: 18px; opacity: 0; transform: translateY(6px); transition: opacity 0.45s ease 0.12s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s; }
     .splash-brand.in, .splash-sub.in { opacity: 1; transform: translateY(0); }
-    .splash-skip-hint {
-      position: fixed; bottom: max(22px, calc(env(safe-area-inset-bottom) + 10px));
-      font-size: 11px; color: #475569; letter-spacing: 0.4px;
-      opacity: 0; animation: hintFade 0.5s ease 0.45s forwards;
-    }
+    .splash-skip-hint { position: fixed; bottom: max(22px, calc(env(safe-area-inset-bottom) + 10px)); font-size: 11px; color: #475569; letter-spacing: 0.4px; opacity: 0; animation: hintFade 0.5s ease 0.45s forwards; }
     @keyframes hintFade { to { opacity: 0.85; } }
-
-    /* Theme: Pulse Vault */
-    .vault-wrap {
-      position: relative; width: 132px; height: 132px;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .vault-wrap { position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
     .vault-svg { position: absolute; inset: 0; width: 132px; height: 132px; transform: rotate(-90deg); }
     .vault-ring-bg { fill: none; stroke: #1E293B; stroke-width: 2.5; }
-    .vault-ring-fg {
-      fill: none; stroke: #10B981; stroke-width: 3; stroke-linecap: round;
-      stroke-dasharray: 377; stroke-dashoffset: 377;
-      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.55));
-    }
-    .vault-pulse {
-      position: absolute; inset: 8px; border-radius: 50%;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      opacity: 0; transform: scale(0.85);
-    }
-    .vault-logo {
-      width: 78px; height: 78px; border-radius: 21px; object-fit: cover;
-      border: 1.5px solid #1E293B; box-shadow: 0 10px 28px rgba(0,0,0,0.6);
-      opacity: 0; transform: scale(0.86);
-      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .vault-logo-fallback {
-      width: 78px; height: 78px; border-radius: 21px;
-      background: linear-gradient(135deg, #10B981, #059669);
-      color: #052E16; font-size: 32px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 28px rgba(16,185,129,0.28);
-    }
+    .vault-ring-fg { fill: none; stroke: #10B981; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 377; stroke-dashoffset: 377; filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.55)); }
+    .vault-pulse { position: absolute; inset: 8px; border-radius: 50%; border: 1px solid rgba(16, 185, 129, 0.35); opacity: 0; transform: scale(0.85); }
+    .vault-logo { width: 78px; height: 78px; border-radius: 21px; object-fit: cover; border: 1.5px solid #1E293B; box-shadow: 0 10px 28px rgba(0,0,0,0.6); opacity: 0; transform: scale(0.86); transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .vault-logo-fallback { width: 78px; height: 78px; border-radius: 21px; background: linear-gradient(135deg, #10B981, #059669); color: #052E16; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(16,185,129,0.28); }
     .vault-logo.in { opacity: 1; transform: scale(1); }
-
-    /* Theme: Orbit All-in-One */
-    .orbit-wrap {
-      position: relative; width: 184px; height: 184px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .orbit-ring {
-      position: absolute; inset: 18px; border-radius: 50%;
-      border: 1px dashed rgba(51, 65, 85, 0.7);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-    }
-    .orbit-node {
-      position: absolute; width: 34px; height: 34px; border-radius: 11px;
-      background: #111827; border: 1px solid #334155; color: #CBD5E1;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      will-change: transform, opacity;
-    }
-    .orbit-core {
-      width: 74px; height: 74px; border-radius: 20px; overflow: hidden;
-      border: 1.5px solid #10B981; background: #111827;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 0 rgba(16, 185, 129, 0);
-      opacity: 0; transform: scale(0.5);
-      transition: all 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .orbit-core.in {
-      opacity: 1; transform: scale(1);
-      box-shadow: 0 0 32px rgba(16, 185, 129, 0.35);
-    }
+    .orbit-wrap { position: relative; width: 184px; height: 184px; display: flex; align-items: center; justify-content: center; }
+    .orbit-ring { position: absolute; inset: 18px; border-radius: 50%; border: 1px dashed rgba(51, 65, 85, 0.7); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease; }
+    .orbit-node { position: absolute; width: 34px; height: 34px; border-radius: 11px; background: #111827; border: 1px solid #334155; color: #CBD5E1; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.4); will-change: transform, opacity; }
+    .orbit-core { width: 74px; height: 74px; border-radius: 20px; overflow: hidden; border: 1.5px solid #10B981; background: #111827; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 rgba(16, 185, 129, 0); opacity: 0; transform: scale(0.5); transition: all 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
+    .orbit-core.in { opacity: 1; transform: scale(1); box-shadow: 0 0 32px rgba(16, 185, 129, 0.35); }
     .orbit-core img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Theme: Consistency Counter */
-    .consist-card {
-      width: 100%; max-width: 280px; padding: 22px 20px; border-radius: 22px;
-      background: rgba(17, 24, 39, 0.72); border: 1px solid #1E293B;
-      text-align: center; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    }
-    .consist-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 10.5px; font-weight: 600; color: #10B981;
-      letter-spacing: 1px; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.24);
-    }
-    .consist-day {
-      margin-top: 14px; font-size: 32px; font-weight: 800; letter-spacing: 0.5px;
-      color: #F8FAFC; font-variant-numeric: tabular-nums;
-    }
+    .consist-card { width: 100%; max-width: 280px; padding: 22px 20px; border-radius: 22px; background: rgba(17, 24, 39, 0.72); border: 1px solid #1E293B; text-align: center; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .consist-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 600; color: #10B981; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.24); }
+    .consist-day { margin-top: 14px; font-size: 32px; font-weight: 800; letter-spacing: 0.5px; color: #F8FAFC; font-variant-numeric: tabular-nums; }
     .consist-day span { font-size: 16px; color: #64748B; font-weight: 600; }
-    .consist-bar-bg {
-      margin-top: 14px; width: 100%; height: 6px; border-radius: 999px;
-      background: #1E293B; overflow: hidden;
-    }
-    .consist-bar-fg {
-      height: 100%; width: 0%; border-radius: 999px;
-      background: linear-gradient(90deg, #059669, #34D399);
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
-      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .consist-pct {
-      margin-top: 8px; font-size: 11px; color: #64748B;
-      display: flex; justify-content: space-between; font-variant-numeric: tabular-nums;
-    }
-
-    /* Theme: Time of Day */
-    .tod-icon-box {
-      position: relative; width: 84px; height: 84px; border-radius: 26px;
-      background: rgba(17, 24, 39, 0.9); border: 1px solid #1E293B;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-      transform: scale(0.85); opacity: 0;
-      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .consist-bar-bg { margin-top: 14px; width: 100%; height: 6px; border-radius: 999px; background: #1E293B; overflow: hidden; }
+    .consist-bar-fg { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #059669, #34D399); box-shadow: 0 0 12px rgba(16, 185, 129, 0.55); transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .consist-pct { margin-top: 8px; font-size: 11px; color: #64748B; display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+    .tod-icon-box { position: relative; width: 84px; height: 84px; border-radius: 26px; background: rgba(17, 24, 39, 0.9); border: 1px solid #1E293B; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45); transform: scale(0.85); opacity: 0; transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .tod-icon-box.in { transform: scale(1); opacity: 1; }
-    .tod-check {
-      position: absolute; right: -6px; bottom: -6px;
-      width: 26px; height: 26px; border-radius: 50%;
-      background: #10B981; color: #052E16;
-      display: flex; align-items: center; justify-content: center;
-      border: 2.5px solid #090D16;
-      transform: scale(0); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
-    }
+    .tod-check { position: absolute; right: -6px; bottom: -6px; width: 26px; height: 26px; border-radius: 50%; background: #10B981; color: #052E16; display: flex; align-items: center; justify-content: center; border: 2.5px solid #090D16; transform: scale(0); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s; }
     .tod-check.in { transform: scale(1); }
-    .tod-greet {
-      margin-top: 20px; font-size: 20px; font-weight: 700; color: #F8FAFC;
-      opacity: 0; transform: translateY(8px);
-      transition: all 0.45s ease 0.18s;
-    }
+    .tod-greet { margin-top: 20px; font-size: 20px; font-weight: 700; color: #F8FAFC; opacity: 0; transform: translateY(8px); transition: all 0.45s ease 0.18s; }
     .tod-greet.in { opacity: 1; transform: translateY(0); }
 
     /* ==================== SETTINGS SHEET ==================== */
-    #settingsModal {
-      position: fixed; inset: 0; z-index: 70;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      display: flex; align-items: flex-end; justify-content: center;
-    }
-    .settings-sheet {
-      width: 100%; max-width: 440px; max-height: 88dvh;
-      background: #0F172A; border-top: 1px solid #1E293B;
-      border-radius: 26px 26px 0 0;
-      padding: 18px 20px max(22px, env(safe-area-inset-bottom));
-      display: flex; flex-direction: column; gap: 14px;
-      overflow-y: auto; text-align: left;
-      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.6);
-      animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    #settingsModal { position: fixed; inset: 0; z-index: 70; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: flex-end; justify-content: center; }
+    .settings-sheet { width: 100%; max-width: 440px; max-height: 88dvh; background: #0F172A; border-top: 1px solid #1E293B; border-radius: 26px 26px 0 0; padding: 18px 20px max(22px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; overflow-y: auto; text-align: left; box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.6); animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes sheetUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .sheet-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 1px solid #1E293B;
-    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #1E293B; }
     .sheet-title { font-size: 16px; font-weight: 700; color: #F8FAFC; }
-    .sheet-close {
-      width: 32px; height: 32px; border-radius: 10px; border: 1px solid #334155;
-      background: #1E293B; color: #CBD5E1; font-size: 14px; cursor: pointer;
-    }
-    .sec-label {
-      font-size: 11.5px; font-weight: 600; color: #94A3B8;
-      margin-bottom: 7px; letter-spacing: 0.2px;
-    }
+    .sheet-close { width: 32px; height: 32px; border-radius: 10px; border: 1px solid #334155; background: #1E293B; color: #CBD5E1; font-size: 14px; cursor: pointer; }
+    .sec-label { font-size: 11.5px; font-weight: 600; color: #94A3B8; margin-bottom: 7px; letter-spacing: 0.2px; }
     .chip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .chip-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .chip-btn {
-      padding: 10px 10px; border-radius: 12px;
-      border: 1px solid #1E293B; background: #111827; color: #CBD5E1;
-      font-size: 12.5px; font-weight: 600; text-align: center; cursor: pointer;
-      transition: all 0.15s; touch-action: manipulation;
-    }
-    .chip-btn.active {
-      background: rgba(16, 185, 129, 0.16); border-color: #10B981; color: #34D399;
-    }
+    .chip-btn { padding: 10px 10px; border-radius: 12px; border: 1px solid #1E293B; background: #111827; color: #CBD5E1; font-size: 12.5px; font-weight: 600; text-align: center; cursor: pointer; transition: all 0.15s; touch-action: manipulation; }
+    .chip-btn.active { background: rgba(16, 185, 129, 0.16); border-color: #10B981; color: #34D399; }
     .theme-list { display: flex; flex-direction: column; gap: 6px; }
-    .theme-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 12px;
-      border: 1px solid #1E293B; background: #111827; color: #E2E8F0;
-      font-size: 13px; cursor: pointer; touch-action: manipulation;
-    }
+    .theme-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #1E293B; background: #111827; color: #E2E8F0; font-size: 13px; cursor: pointer; touch-action: manipulation; }
     .theme-row.active { border-color: #10B981; background: rgba(16, 185, 129, 0.12); }
     .theme-row-sub { font-size: 11px; color: #64748B; display: block; margin-top: 2px; }
-    .theme-mini-play {
-      padding: 5px 10px; border-radius: 8px; border: 1px solid #334155;
-      background: #1E293B; color: #34D399; font-size: 11px; font-weight: 600;
-      flex-shrink: 0; cursor: pointer;
-    }
-    .motto-input {
-      width: 100%; padding: 11px 13px; border-radius: 12px;
-      border: 1px solid #334155; background: #111827; color: #F8FAFC;
-      font-size: 14px; outline: none;
-    }
+    .theme-mini-play { padding: 5px 10px; border-radius: 8px; border: 1px solid #334155; background: #1E293B; color: #34D399; font-size: 11px; font-weight: 600; flex-shrink: 0; cursor: pointer; }
+    .motto-input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid #334155; background: #111827; color: #F8FAFC; font-size: 14px; outline: none; }
     .motto-input:focus { border-color: #10B981; }
     .sheet-actions { display: flex; gap: 8px; margin-top: 4px; }
-    .btn-ghost {
-      flex: 1; padding: 13px 14px; border-radius: 13px;
-      border: 1px solid #334155; background: #1E293B; color: #E2E8F0;
-      font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    .btn-save {
-      flex: 1.4; padding: 13px 14px; border-radius: 13px;
-      border: none; background: #10B981; color: #052E16;
-      font-size: 14px; font-weight: 700; cursor: pointer;
-    }
+    .btn-ghost { flex: 1; padding: 13px 14px; border-radius: 13px; border: 1px solid #334155; background: #1E293B; color: #E2E8F0; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-save { flex: 1.4; padding: 13px 14px; border-radius: 13px; border: none; background: #10B981; color: #052E16; font-size: 14px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
   <iframe id="appFrame" allow="camera; clipboard-read; clipboard-write"></iframe>
+
+  <!-- ปุ่มทางลัดเข้าโหมดออฟไลน์เมื่อสัญญาณช้าเกิน 4 วินาที -->
+  <button type="button" id="slowSignalBar" class="hidden" onclick="openOfflineScreen()">
+    📶 สัญญาณช้า? เข้าโหมดจดออฟไลน์เลย
+  </button>
+
+  <!-- หน้าจดด่วนออฟไลน์ (สถานการณ์ B: โหมดเครื่องบิน / เดินป่า) -->
+  <div id="offlineScreen" class="hidden">
+    <div class="off-header">
+      <div>
+        <div style="font-size:14px;font-weight:700;color:#FFF;">✈️ โหมดออฟไลน์ • FORCE Money</div>
+        <div style="font-size:10.5px;color:#94A3B8;" id="offSubStatus">พักรายการในเครื่อง รอซิงก์อัตโนมัติ</div>
+      </div>
+      <button type="button" onclick="tryEnterMainApp()"
+        style="padding:7px 11px;border-radius:10px;border:1px solid #334155;background:#1E293B;color:#34D399;font-size:11.5px;font-weight:700;cursor:pointer;">
+        🔄 เข้าแอปหลัก
+      </button>
+    </div>
+    <div class="off-body">
+      <div id="offOnlineReadyBar" class="off-online-banner hidden">
+        <span>📶 สัญญาณกลับมาแล้ว!</span>
+        <button type="button" onclick="tryEnterMainApp()"
+          style="padding:6px 12px;border-radius:9px;border:none;background:#10B981;color:#052E16;font-size:11.5px;font-weight:700;cursor:pointer;">
+          ซิงก์ขึ้นชีตเลย
+        </button>
+      </div>
+      <div class="off-notice">
+        <strong>กำลังใช้งานแบบออฟไลน์:</strong> สามารถบันทึกรายการใหม่และแนบรูปสลิปพักไว้ในเครื่องได้ปกติ (ยังไม่สามารถดูประวัติเก่าหรือแก้ไขรายการเดิมได้) ระบบจะซิงก์ขึ้น Google Sheets อัตโนมัติทันทีที่มีสัญญาณ
+      </div>
+
+      <div class="off-card">
+        <div class="off-grid-3">
+          <button type="button" id="offType-รายจ่าย" class="off-pill act-exp" onclick="setOffType('รายจ่าย')">รายจ่าย</button>
+          <button type="button" id="offType-รายรับ" class="off-pill" onclick="setOffType('รายรับ')">รายรับ</button>
+          <button type="button" id="offType-ย้ายเงิน" class="off-pill" onclick="setOffType('ย้ายเงิน')">ย้ายเงิน</button>
+        </div>
+
+        <div>
+          <label class="off-label">จำนวนเงิน (บาท) *</label>
+          <input type="number" id="offAmount" inputmode="decimal" step="any" placeholder="0" class="off-input off-amt-input">
+        </div>
+
+        <div>
+          <label class="off-label">รายการ (ITEM_NAME) *</label>
+          <input type="text" id="offItemName" list="offItemsDatalist" placeholder="เช่น อาหาร, น้ำดื่ม, ค่าเข้าอุทยาน..." oninput="onOffItemInput(this.value)" class="off-input">
+          <datalist id="offItemsDatalist"></datalist>
+        </div>
+
+        <div>
+          <label class="off-label">ช่องทาง (CHANNEL)</label>
+          <div class="off-grid-3">
+            <button type="button" id="offCh-บัญชีธนาคาร" class="off-pill act-ch" onclick="setOffChannel('บัญชีธนาคาร')">บัญชีธนาคาร</button>
+            <button type="button" id="offCh-เครดิต" class="off-pill" onclick="setOffChannel('เครดิต')">เครดิต</button>
+            <button type="button" id="offCh-เงินสด" class="off-pill" onclick="setOffChannel('เงินสด')">เงินสด</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="off-label">บัญชี / บัตร (NOTE1)</label>
+            <input type="text" id="offNote1" list="offAccDatalist" value="MAKE" placeholder="MAKE / CASH" class="off-input">
+            <datalist id="offAccDatalist"></datalist>
+          </div>
+          <div>
+            <label class="off-label">แท็ก / หมายเหตุ (NOTE3)</label>
+            <input type="text" id="offNote3" placeholder="#ทริป..." class="off-input">
+          </div>
+        </div>
+
+        <div>
+          <label class="off-label">แนบรูปสลิป / ใบเสร็จ (สูงสุด 2 รูป)</label>
+          <input type="file" id="offFile1" accept="image/*" class="hidden" onchange="handleOffImg(1, this)">
+          <input type="file" id="offFile2" accept="image/*" class="hidden" onchange="handleOffImg(2, this)">
+          <div class="off-pic-grid">
+            <div>
+              <button type="button" id="offPic1Empty" class="off-pic-btn" style="width:100%;" onclick="document.getElementById('offFile1').click()">📷 รูปที่ 1</button>
+              <div id="offPic1Prev" class="off-pic-prev hidden">
+                <img id="offPic1Img" src="" alt="PIC1">
+                <button type="button" class="off-pic-rm" onclick="clearOffImg(1)">✕</button>
+              </div>
+            </div>
+            <div>
+              <button type="button" id="offPic2Empty" class="off-pic-btn" style="width:100%;" onclick="document.getElementById('offFile2').click()">📷 รูปที่ 2</button>
+              <div id="offPic2Prev" class="off-pic-prev hidden">
+                <img id="offPic2Img" src="" alt="PIC2">
+                <button type="button" class="off-pic-rm" onclick="clearOffImg(2)">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" style="max-width:none;padding:13px;" onclick="saveOfflineEntry()">
+          💾 บันทึกพักไว้ในเครื่อง
+        </button>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0 2px;">
+          <span style="font-size:12.5px;font-weight:700;color:#E2E8F0;" id="offQueueTitle">รายการที่รอซิงก์ (0)</span>
+          <span style="font-size:10.5px;color:#64748B;">ล็อกเวลาจริงตอนกดบันทึก</span>
+        </div>
+        <div id="offQueueList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+  <div id="offToast" class="off-toast hidden"></div>
 
   <!-- หน้าตั้งค่าครั้งแรก -->
   <div id="setupScreen" class="overlay hidden">
@@ -343,7 +362,6 @@
         <div class="sheet-title">ตั้งค่าหน้าต้อนรับ</div>
         <button type="button" class="sheet-close" onclick="closeSettingsModal()">✕</button>
       </div>
-
       <div>
         <div class="sec-label">โหมดการเล่น (หลังผ่าน Face ID)</div>
         <div class="chip-grid" id="modeChips">
@@ -353,7 +371,6 @@
           <button type="button" class="chip-btn" data-mode="off" onclick="selectMode('off')">⚡ เร่งด่วน (ปิด)</button>
         </div>
       </div>
-
       <div>
         <div class="sec-label">สไตล์น้องกระรอกเก็บเหรียญ</div>
         <div class="chip-grid" id="squirrelStyleChips">
@@ -361,7 +378,6 @@
           <button type="button" class="chip-btn" data-sq="pixel" onclick="selectSquirrelStyle('pixel')">👾 พิกเซล 8-bit</button>
         </div>
       </div>
-
       <div>
         <div class="sec-label">เลือกธีม (ใช้ตอนโหมดล็อก / กด "ลอง" เพื่อดูตัวอย่าง)</div>
         <div class="theme-list" id="themeList">
@@ -387,7 +403,6 @@
           </div>
         </div>
       </div>
-
       <div>
         <div class="sec-label">ความเร็วแอนิเมชัน</div>
         <div class="chip-grid-3" id="durationChips">
@@ -396,12 +411,10 @@
           <button type="button" class="chip-btn" data-dur="2800" onclick="selectDuration(2800)">ละมุน (2.8s)</button>
         </div>
       </div>
-
       <div>
         <div class="sec-label">ข้อความเป้าหมายส่วนตัว (เว้นว่างเพื่อใช้ข้อความอัตโนมัติ)</div>
         <input id="mottoInput" class="motto-input" type="text" maxlength="60" placeholder="เช่น ค่อยๆ โตไปทีละนิด • ทุกบาทมีค่า">
       </div>
-
       <div class="sheet-actions">
         <button type="button" class="btn-ghost" onclick="previewCurrentMode()">▶ ทดสอบเล่น</button>
         <button type="button" class="btn-save" onclick="saveSettingsModal()">บันทึก</button>
@@ -413,19 +426,14 @@
     const KEY_URL = 'FM_WRAPPER_URL';
     const KEY_CRED = 'FM_WRAPPER_CRED_ID';
     const KEY_SPLASH = 'FM_SPLASH_CFG_V1';
-    const GRACE_MS = 60 * 1000; // ผ่อนผัน 60 วินาทีตอนสลับไปดูสลิปแอปธนาคาร
-
+    const KEY_OFF_QUEUE = 'FM_WRAPPER_OFFLINE_QUEUE_V123';
+    const KEY_OFF_KIT = 'FM_OFFLINE_KIT_V123';
+    const GRACE_MS = 60 * 1000;
     const ALL_THEMES = ['squirrel', 'vault', 'orbit', 'consistency', 'timeofday'];
     const DEFAULT_SPLASH_CFG = {
-      mode: 'shuffle',       // shuffle | daily | fixed | off
-      theme: 'squirrel',
-      squirrelStyle: 'line', // line | pixel
-      duration: 2200,
-      motto: '',
-      lastTheme: '',
-      firstRunDone: false
+      mode: 'shuffle', theme: 'squirrel', squirrelStyle: 'line',
+      duration: 2200, motto: '', lastTheme: '', firstRunDone: false
     };
-
     const CONSISTENCY_QUOTES = [
       'Small discipline, calm future.',
       'เก็บรายละเอียดวันนี้ เพื่อความสบายใจวันหน้า',
@@ -435,97 +443,321 @@
 
     let isUnlocked = false;
     let hiddenAt = 0;
-    let splashRaf = null;
-    let splashTimer = null;
-    let splashHideTimer = null;
-    let isPreviewing = false;
-    let draftCfg = null;
+    let splashRaf = null, splashTimer = null, splashHideTimer = null;
+    let isPreviewing = false, draftCfg = null;
+    let iframeReady = false, slowSignalTimer = null;
 
+    // Offline Form State
+    let offState = { type: 'รายจ่าย', channel: 'บัญชีธนาคาร', pic1: '', pic2: '', cat1: '', cat2: '' };
+
+    // ==================== SERVICE WORKER REGISTER ====================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // ==================== OFFLINE STORAGE & BRIDGE ====================
+    function loadOffQueue() {
+      try { const a = JSON.parse(localStorage.getItem(KEY_OFF_QUEUE) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function saveOffQueue(arr) {
+      try { localStorage.setItem(KEY_OFF_QUEUE, JSON.stringify(arr || [])); return true; } catch (e) {
+        showOffToast('พื้นที่เครื่องเต็ม กรุณาลองบันทึกแบบไม่มีรูป'); return false;
+      }
+    }
+    function loadOffKit() {
+      try { return JSON.parse(localStorage.getItem(KEY_OFF_KIT) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function showOffToast(msg) {
+      const el = document.getElementById('offToast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._offToastT);
+      window._offToastT = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+    function genOffUuid() {
+      if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID().toUpperCase();
+      return 'OFFW-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+    }
+    function getNowDateTimeStr() {
+      const d = new Date(), p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+
+    function sendQueueToIframeIfReady() {
+      const q = loadOffQueue();
+      const frame = document.getElementById('appFrame');
+      if (iframeReady && q.length > 0 && frame && frame.contentWindow) {
+        try {
+          frame.contentWindow.postMessage({ type: 'FM_IMPORT_WRAPPER_QUEUE', items: q }, '*');
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event && event.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'FM_BRIDGE_READY') {
+        iframeReady = true;
+        clearTimeout(slowSignalTimer);
+        document.getElementById('slowSignalBar').classList.add('hidden');
+        sendQueueToIframeIfReady();
+      } else if (data.type === 'FM_SYNC_OFFLINE_KIT' && data.kit) {
+        try { localStorage.setItem(KEY_OFF_KIT, JSON.stringify(data.kit)); } catch (e) {}
+      } else if (data.type === 'FM_WRAPPER_QUEUE_ACK' && Array.isArray(data.ids)) {
+        const done = new Set(data.ids.map(String));
+        const remain = loadOffQueue().filter(x => !done.has(String(x.ITEM_ID)));
+        saveOffQueue(remain);
+        renderOfflineQueueList();
+      }
+    });
+
+    function setOffType(t) {
+      offState.type = t;
+      ['รายจ่าย', 'รายรับ', 'ย้ายเงิน'].forEach(k => {
+        const b = document.getElementById('offType-' + k);
+        b.className = 'off-pill' + (k === t ? (t === 'รายจ่าย' ? ' act-exp' : (t === 'รายรับ' ? ' act-inc' : ' act-trf')) : '');
+      });
+    }
+    function setOffChannel(ch) {
+      offState.channel = ch;
+      ['บัญชีธนาคาร', 'เครดิต', 'เงินสด'].forEach(k => {
+        document.getElementById('offCh-' + k).className = 'off-pill' + (k === ch ? ' act-ch' : '');
+      });
+      const kit = loadOffKit();
+      const accs = (kit.accountsByChannel && kit.accountsByChannel[ch]) || [];
+      const dl = document.getElementById('offAccDatalist');
+      dl.innerHTML = accs.map(a => `<option value="${String(a.name || '').replace(/"/g, '&quot;')}"></option>`).join('');
+      if (ch === 'เงินสด') document.getElementById('offNote1').value = 'CASH';
+      else if (accs[0] && accs[0].name) document.getElementById('offNote1').value = accs[0].name;
+    }
+    function onOffItemInput(val) {
+      const kit = loadOffKit();
+      const clean = String(val || '').trim().toLowerCase();
+      const hit = (kit.topItems || []).find(it => String(it.name || '').toLowerCase() === clean);
+      if (hit) {
+        if (hit.type) setOffType(hit.type);
+        if (hit.channel) setOffChannel(hit.channel);
+        if (hit.note1) document.getElementById('offNote1').value = hit.note1;
+        offState.cat1 = hit.cat1 || '';
+        offState.cat2 = hit.cat2 || '';
+      } else {
+        offState.cat1 = '';
+        offState.cat2 = '';
+      }
+    }
+    function handleOffImg(slot, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 900;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            const r = Math.min(maxSide / w, maxSide / h);
+            w = Math.round(w * r); h = Math.round(h * r);
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL('image/jpeg', 0.72);
+          offState['pic' + slot] = dataUrl;
+          document.getElementById('offPic' + slot + 'Img').src = dataUrl;
+          document.getElementById('offPic' + slot + 'Empty').classList.add('hidden');
+          document.getElementById('offPic' + slot + 'Prev').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    }
+    function clearOffImg(slot) {
+      offState['pic' + slot] = '';
+      document.getElementById('offPic' + slot + 'Img').src = '';
+      document.getElementById('offPic' + slot + 'Prev').classList.add('hidden');
+      document.getElementById('offPic' + slot + 'Empty').classList.remove('hidden');
+    }
+    function saveOfflineEntry() {
+      const amt = parseFloat(document.getElementById('offAmount').value || '0');
+      const name = document.getElementById('offItemName').value.trim();
+      if (!amt || amt <= 0) { showOffToast('กรุณากรอกจำนวนเงิน'); return; }
+      if (!name) { showOffToast('กรุณาระบุชื่อรายการ'); return; }
+      const item = {
+        ITEM_ID: genOffUuid(),
+        TXN_DATE: getNowDateTimeStr(),
+        ITEM_TYPE: offState.type,
+        ITEM_NAME: name,
+        CHANNEL: offState.channel,
+        AMOUNT: amt,
+        NOTE1: document.getElementById('offNote1').value.trim(),
+        NOTE2: '',
+        NOTE3: document.getElementById('offNote3').value.trim(),
+        PIC1_DATA: offState.pic1 || '',
+        PIC2_DATA: offState.pic2 || '',
+        CATEGORY_NAME1: offState.cat1 || '',
+        CATEGORY_NAME2: offState.cat2 || ''
+      };
+      const q = loadOffQueue();
+      q.unshift(item);
+      if (!saveOffQueue(q)) return;
+      document.getElementById('offAmount').value = '';
+      clearOffImg(1); clearOffImg(2);
+      renderOfflineQueueList();
+      showOffToast(`บันทึกพักไว้แล้ว: "${name}" ฿${amt.toLocaleString()}`);
+    }
+    function deleteOfflineEntry(id) {
+      const remain = loadOffQueue().filter(x => String(x.ITEM_ID) !== String(id));
+      saveOffQueue(remain);
+      renderOfflineQueueList();
+    }
+    function renderOfflineQueueList() {
+      const q = loadOffQueue();
+      document.getElementById('offQueueTitle').textContent = `รายการที่รอซิงก์ (${q.length})`;
+      const area = document.getElementById('offQueueList');
+      if (q.length === 0) {
+        area.innerHTML = '<div style="text-align:center;padding:18px;font-size:12px;color:#64748B;">ยังไม่มีรายการค้างรอซิงก์</div>';
+        return;
+      }
+      area.innerHTML = q.map(it => {
+        const pics = (it.PIC1_DATA ? 1 : 0) + (it.PIC2_DATA ? 1 : 0);
+        const col = it.ITEM_TYPE === 'รายรับ' ? '#34D399' : (it.ITEM_TYPE === 'ย้ายเงิน' ? '#38BDF8' : '#FB7185');
+        return `
+          <div class="off-q-item">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:13px;font-weight:700;color:#FFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                ${it.ITEM_NAME} ${pics > 0 ? '<span style="font-size:10px;color:#34D399;">📷' + pics + '</span>' : ''}
+              </div>
+              <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">
+                ${String(it.TXN_DATE || '').slice(0, 16)} • ${it.NOTE1 || it.CHANNEL}${it.NOTE3 ? ' • ' + it.NOTE3 : ''}
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <span style="font-size:13px;font-weight:700;color:${col};">฿${Number(it.AMOUNT || 0).toLocaleString()}</span>
+              <button type="button" onclick="deleteOfflineEntry('${it.ITEM_ID}')"
+                style="width:26px;height:26px;border-radius:8px;border:1px solid #334155;background:#1E293B;color:#F87171;font-size:12px;cursor:pointer;">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function openOfflineScreen() {
+      clearTimeout(slowSignalTimer);
+      document.getElementById('slowSignalBar').classList.add('hidden');
+      stopSplashImmediate();
+      const kit = loadOffKit();
+      const dl = document.getElementById('offItemsDatalist');
+      dl.innerHTML = (kit.topItems || []).map(it => `<option value="${String(it.name || '').replace(/"/g, '&quot;')}"></option>`).join('');
+      if (!document.getElementById('offItemName').value && kit.defaultItem) {
+        document.getElementById('offItemName').value = kit.defaultItem;
+        onOffItemInput(kit.defaultItem);
+      }
+      if (kit.activeTrip) {
+        document.getElementById('offNote3').value = kit.activeTrip;
+      }
+      setOffChannel(offState.channel || 'บัญชีธนาคาร');
+      document.getElementById('offOnlineReadyBar').classList.toggle('hidden', !navigator.onLine);
+      renderOfflineQueueList();
+      document.getElementById('offlineScreen').classList.remove('hidden');
+    }
+    function tryEnterMainApp() {
+      if (!navigator.onLine) {
+        showOffToast('ยังไม่มีสัญญาณอินเทอร์เน็ตครับ');
+        return;
+      }
+      document.getElementById('offlineScreen').classList.add('hidden');
+      iframeReady = false;
+      const frame = document.getElementById('appFrame');
+      const savedUrl = localStorage.getItem(KEY_URL);
+      if (savedUrl) {
+        frame.src = savedUrl;
+        frame.style.display = 'block';
+      }
+      startSlowSignalWatch();
+    }
+    function startSlowSignalWatch() {
+      clearTimeout(slowSignalTimer);
+      if (iframeReady) return;
+      slowSignalTimer = setTimeout(() => {
+        if (!iframeReady && isUnlocked && document.getElementById('offlineScreen').classList.contains('hidden')) {
+          document.getElementById('slowSignalBar').classList.remove('hidden');
+        }
+      }, 4000);
+    }
+
+    window.addEventListener('online', () => {
+      const offEl = document.getElementById('offlineScreen');
+      if (offEl && !offEl.classList.contains('hidden')) {
+        document.getElementById('offOnlineReadyBar').classList.remove('hidden');
+      }
+    });
+    window.addEventListener('offline', () => {
+      document.getElementById('offOnlineReadyBar').classList.add('hidden');
+    });
+
+    // ==================== CORE WRAPPER + SPLASH (เดิม 100%) ====================
     function loadSplashCfg() {
-      try {
-        const raw = localStorage.getItem(KEY_SPLASH);
-        if (raw) return { ...DEFAULT_SPLASH_CFG, ...JSON.parse(raw) };
-      } catch (e) {}
+      try { const raw = localStorage.getItem(KEY_SPLASH); if (raw) return { ...DEFAULT_SPLASH_CFG, ...JSON.parse(raw) }; } catch (e) {}
       return { ...DEFAULT_SPLASH_CFG };
     }
-    function saveSplashCfg(cfg) {
-      try { localStorage.setItem(KEY_SPLASH, JSON.stringify(cfg)); } catch (e) {}
-    }
-
-    function bufToB64(buf) {
-      return btoa(String.fromCharCode(...new Uint8Array(buf)));
-    }
-    function b64ToBuf(b64) {
-      const bin = atob(b64);
-      return Uint8Array.from(bin, c => c.charCodeAt(0));
-    }
-
+    function saveSplashCfg(cfg) { try { localStorage.setItem(KEY_SPLASH, JSON.stringify(cfg)); } catch (e) {} }
+    function bufToB64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+    function b64ToBuf(b64) { const bin = atob(b64); return Uint8Array.from(bin, c => c.charCodeAt(0)); }
     function showScreen(id) {
       document.getElementById('setupScreen').classList.add('hidden');
       document.getElementById('lockScreen').classList.add('hidden');
       if (id) document.getElementById(id).classList.remove('hidden');
     }
-
     function preloadIframe() {
       const frame = document.getElementById('appFrame');
       const savedUrl = localStorage.getItem(KEY_URL);
       if (savedUrl && frame.src !== savedUrl) {
+        iframeReady = false;
         frame.src = savedUrl;
       }
       frame.style.display = 'block';
     }
-
     function openIframeWithSplash() {
-      preloadIframe();
       showScreen(null);
       isUnlocked = true;
-
+      if (!navigator.onLine) {
+        openOfflineScreen();
+        return;
+      }
+      document.getElementById('offlineScreen').classList.add('hidden');
+      preloadIframe();
+      startSlowSignalWatch();
       const cfg = loadSplashCfg();
       if (cfg.mode === 'off') return;
-
       const theme = pickThemeForRun(cfg);
       saveSplashCfg(cfg);
       playSplash(theme, cfg, false);
     }
-
     function pickThemeForRun(cfg) {
       if (cfg.mode === 'fixed') return ALL_THEMES.includes(cfg.theme) ? cfg.theme : 'squirrel';
-      if (cfg.mode === 'daily') {
-        const { dayOfYear } = getDayProgress();
-        return ALL_THEMES[dayOfYear % ALL_THEMES.length];
-      }
-      // โหมดสุ่มสลับ: รอบแรกโชว์กระรอกก่อนเสมอ รอบถัดไปสุ่มไม่ซ้ำเดิมติดกัน
-      if (!cfg.firstRunDone) {
-        cfg.firstRunDone = true;
-        cfg.lastTheme = 'squirrel';
-        return 'squirrel';
-      }
+      if (cfg.mode === 'daily') { const { dayOfYear } = getDayProgress(); return ALL_THEMES[dayOfYear % ALL_THEMES.length]; }
+      if (!cfg.firstRunDone) { cfg.firstRunDone = true; cfg.lastTheme = 'squirrel'; return 'squirrel'; }
       const pool = ALL_THEMES.filter(t => t !== cfg.lastTheme);
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       cfg.lastTheme = chosen;
       return chosen;
     }
-
     function getDayProgress() {
       const now = new Date();
       const start = new Date(now.getFullYear(), 0, 0);
-      const diff = now - start;
-      const dayOfYear = Math.floor(diff / 86400000);
+      const dayOfYear = Math.floor((now - start) / 86400000);
       const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
       const totalDays = isLeap(now.getFullYear()) ? 366 : 365;
       return { dayOfYear, totalDays, pct: Math.min(100, Math.round((dayOfYear / totalDays) * 100)) };
     }
-
     function stopSplashImmediate() {
       if (splashRaf) { cancelAnimationFrame(splashRaf); splashRaf = null; }
       clearTimeout(splashTimer); splashTimer = null;
       clearTimeout(splashHideTimer); splashHideTimer = null;
       const sp = document.getElementById('splashScreen');
-      sp.classList.add('hidden');
-      sp.classList.remove('fade-out');
-      isPreviewing = false;
+      sp.classList.add('hidden'); sp.classList.remove('fade-out'); isPreviewing = false;
     }
-
     function finishSplash(fast) {
       if (splashRaf) { cancelAnimationFrame(splashRaf); splashRaf = null; }
       clearTimeout(splashTimer); splashTimer = null;
@@ -535,46 +767,25 @@
       sp.classList.add('fade-out');
       clearTimeout(splashHideTimer);
       splashHideTimer = setTimeout(() => {
-        sp.classList.add('hidden');
-        sp.classList.remove('fade-out');
-        sp.style.transitionDuration = '';
-        isPreviewing = false;
+        sp.classList.add('hidden'); sp.classList.remove('fade-out'); sp.style.transitionDuration = ''; isPreviewing = false;
       }, fast ? 190 : 350);
     }
-
-    function skipSplash() {
-      finishSplash(true);
-    }
-
+    function skipSplash() { finishSplash(true); }
     function playSplash(theme, cfg, preview) {
       stopSplashImmediate();
       isPreviewing = !!preview;
-
       const sp = document.getElementById('splashScreen');
       const stage = document.getElementById('splashStage');
       const brand = document.getElementById('splashBrand');
       const sub = document.getElementById('splashSub');
-
-      stage.innerHTML = '';
-      brand.className = 'splash-brand';
-      sub.className = 'splash-sub';
-      brand.style.display = 'block';
+      stage.innerHTML = ''; brand.className = 'splash-brand'; sub.className = 'splash-sub'; brand.style.display = 'block';
       sp.classList.remove('hidden', 'fade-out');
-
       const duration = Math.max(1200, Number(cfg.duration) || 2200);
       const customMotto = (cfg.motto || '').trim();
-
       if (theme === 'squirrel') {
         sub.textContent = customMotto || 'เก็บเล็กผสมน้อย • ทุกบาทมีค่า';
-        if (cfg.squirrelStyle === 'pixel') {
-          runSquirrelPixel(stage, duration);
-        } else {
-          runSquirrelMonoline(stage, duration);
-        }
-        requestAnimationFrame(() => {
-          brand.classList.add('in');
-          sub.classList.add('in');
-        });
+        if (cfg.squirrelStyle === 'pixel') runSquirrelPixel(stage, duration); else runSquirrelMonoline(stage, duration);
+        requestAnimationFrame(() => { brand.classList.add('in'); sub.classList.add('in'); });
       } else if (theme === 'vault') {
         sub.textContent = customMotto || 'Personal Finance OS';
         runPulseVault(stage, duration);
@@ -584,625 +795,184 @@
         runOrbitAllInOne(stage, duration);
         setTimeout(() => { brand.classList.add('in'); sub.classList.add('in'); }, 350);
       } else if (theme === 'consistency') {
-        const quote = customMotto || CONSISTENCY_QUOTES[new Date().getDate() % CONSISTENCY_QUOTES.length];
-        sub.textContent = quote;
+        sub.textContent = customMotto || CONSISTENCY_QUOTES[new Date().getDate() % CONSISTENCY_QUOTES.length];
         runConsistencyCounter(stage, duration);
         setTimeout(() => { brand.classList.add('in'); sub.classList.add('in'); }, 200);
       } else if (theme === 'timeofday') {
         brand.style.display = 'none';
         runTimeOfDay(stage, sub, customMotto);
       }
-
       splashTimer = setTimeout(() => finishSplash(false), duration);
     }
-
-    // ==================== THEME 1A: SQUIRREL MONOLINE SVG ====================
     function runSquirrelMonoline(stage, duration) {
-      stage.innerHTML = `
-        <svg id="sqSvg" viewBox="0 0 320 150" width="320" height="150" style="width:100%;max-width:320px;height:auto;overflow:visible;">
-          <defs>
-            <filter id="emGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <!-- เส้นพื้นมินิมอล -->
-          <line x1="16" y1="118" x2="304" y2="118" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="56" y1="125" x2="88" y2="125" stroke="#1E293B" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
-          <line x1="210" y1="125" x2="254" y2="125" stroke="#1E293B" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
-
-          <!-- แม่กระรอก (ลายเส้นบางสะอาด) -->
-          <g id="sqMom" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <!-- หางฟูโค้ง -->
-            <path d="M-12,-14 C-28,-16 -32,-38 -18,-44 C-6,-48 -4,-30 -11,-24" />
-            <!-- ลำตัว -->
-            <path d="M-12,-10 C-14,-24 4,-28 14,-20 C19,-15 17,-4 9,-3 L-9,-3 C-12,-3 -13,-6 -12,-10 Z" fill="#090D16"/>
-            <!-- หัว + หู -->
-            <path d="M12,-22 C13,-31 23,-32 27,-25 C29,-21 26,-15 20,-15"/>
-            <path d="M16,-29 L14,-35 L20,-31"/>
-            <!-- ตา + จมูก -->
-            <circle cx="22.5" cy="-24" r="1.2" fill="#E2E8F0" stroke="none"/>
-            <!-- ถุงสมบัติเล็กๆ ด้านหลัง -->
-            <path d="M-2,-24 C-6,-32 4,-35 8,-27" stroke="#10B981" stroke-width="1.8"/>
-            <!-- ขา -->
-            <path id="momLeg1" d="M-4,-3 L-6,3"/>
-            <path id="momLeg2" d="M7,-3 L10,3"/>
-          </g>
-
-          <!-- ลูกกระรอก (ตัวจิ๋ว) -->
-          <g id="sqBaby" fill="none" stroke="#CBD5E1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M-8,-10 C-20,-11 -22,-27 -12,-31 C-4,-34 -3,-21 -8,-17" />
-            <path d="M-8,-7 C-10,-17 3,-20 10,-14 C14,-10 12,-3 6,-2 L-6,-2 C-8,-2 -9,-4 -8,-7 Z" fill="#090D16"/>
-            <path d="M8,-15 C9,-22 16,-23 19,-17 C21,-14 18,-10 14,-10"/>
-            <path d="M11,-20 L10,-25 L14,-21.5"/>
-            <circle cx="15.8" cy="-16.5" r="1.1" fill="#F8FAFC" stroke="none"/>
-            <path id="babyLeg1" d="M-3,-2 L-4,2.5"/>
-            <path id="babyLeg2" d="M5,-2 L7,2.5"/>
-          </g>
-
-          <!-- เหรียญเขียวมรกต -->
-          <g id="sqCoin" opacity="0" filter="url(#emGlow)">
-            <circle cx="0" cy="0" r="5.5" fill="#10B981"/>
-            <circle cx="0" cy="0" r="3" fill="none" stroke="#052E16" stroke-width="1"/>
-          </g>
-
-          <!-- ประกายวิบวับตอนเก็บได้ -->
-          <g id="sqSpark" opacity="0" stroke="#34D399" stroke-width="1.6" stroke-linecap="round">
-            <line x1="0" y1="-11" x2="0" y2="-6"/>
-            <line x1="-9" y1="-6" x2="-5" y2="-3"/>
-            <line x1="9" y1="-6" x2="5" y2="-3"/>
-            <circle cx="0" cy="0" r="1.5" fill="#6EE7B7" stroke="none"/>
-          </g>
-        </svg>
-      `;
-
-      const mom = document.getElementById('sqMom');
-      const baby = document.getElementById('sqBaby');
-      const coin = document.getElementById('sqCoin');
-      const spark = document.getElementById('sqSpark');
-      const mL1 = document.getElementById('momLeg1');
-      const mL2 = document.getElementById('momLeg2');
-      const bL1 = document.getElementById('babyLeg1');
-      const bL2 = document.getElementById('babyLeg2');
-
-      const animDur = Math.max(1300, duration - 120);
-      const startTs = performance.now();
-      const coinDropX = 166;
-      const groundY = 115;
-
+      stage.innerHTML = `<svg id="sqSvg" viewBox="0 0 320 150" width="320" height="150" style="width:100%;max-width:320px;height:auto;overflow:visible;"><defs><filter id="emGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><line x1="16" y1="118" x2="304" y2="118" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round"/><line x1="56" y1="125" x2="88" y2="125" stroke="#1E293B" stroke-width="1" stroke-linecap="round" opacity="0.6"/><line x1="210" y1="125" x2="254" y2="125" stroke="#1E293B" stroke-width="1" stroke-linecap="round" opacity="0.6"/><g id="sqMom" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-12,-14 C-28,-16 -32,-38 -18,-44 C-6,-48 -4,-30 -11,-24"/><path d="M-12,-10 C-14,-24 4,-28 14,-20 C19,-15 17,-4 9,-3 L-9,-3 C-12,-3 -13,-6 -12,-10 Z" fill="#090D16"/><path d="M12,-22 C13,-31 23,-32 27,-25 C29,-21 26,-15 20,-15"/><path d="M16,-29 L14,-35 L20,-31"/><circle cx="22.5" cy="-24" r="1.2" fill="#E2E8F0" stroke="none"/><path d="M-2,-24 C-6,-32 4,-35 8,-27" stroke="#10B981" stroke-width="1.8"/><path id="momLeg1" d="M-4,-3 L-6,3"/><path id="momLeg2" d="M7,-3 L10,3"/></g><g id="sqBaby" fill="none" stroke="#CBD5E1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M-8,-10 C-20,-11 -22,-27 -12,-31 C-4,-34 -3,-21 -8,-17"/><path d="M-8,-7 C-10,-17 3,-20 10,-14 C14,-10 12,-3 6,-2 L-6,-2 C-8,-2 -9,-4 -8,-7 Z" fill="#090D16"/><path d="M8,-15 C9,-22 16,-23 19,-17 C21,-14 18,-10 14,-10"/><path d="M11,-20 L10,-25 L14,-21.5"/><circle cx="15.8" cy="-16.5" r="1.1" fill="#F8FAFC" stroke="none"/><path id="babyLeg1" d="M-3,-2 L-4,2.5"/><path id="babyLeg2" d="M5,-2 L7,2.5"/></g><g id="sqCoin" opacity="0" filter="url(#emGlow)"><circle cx="0" cy="0" r="5.5" fill="#10B981"/><circle cx="0" cy="0" r="3" fill="none" stroke="#052E16" stroke-width="1"/></g><g id="sqSpark" opacity="0" stroke="#34D399" stroke-width="1.6" stroke-linecap="round"><line x1="0" y1="-11" x2="0" y2="-6"/><line x1="-9" y1="-6" x2="-5" y2="-3"/><line x1="9" y1="-6" x2="5" y2="-3"/><circle cx="0" cy="0" r="1.5" fill="#6EE7B7" stroke="none"/></g></svg>`;
+      const mom = document.getElementById('sqMom'), baby = document.getElementById('sqBaby'), coin = document.getElementById('sqCoin'), spark = document.getElementById('sqSpark');
+      const mL1 = document.getElementById('momLeg1'), mL2 = document.getElementById('momLeg2'), bL1 = document.getElementById('babyLeg1'), bL2 = document.getElementById('babyLeg2');
+      const animDur = Math.max(1300, duration - 120), startTs = performance.now(), coinDropX = 166, groundY = 115;
       function tick(now) {
         const p = Math.min(1, (now - startTs) / animDur);
-
-        // แม่กระรอกเดินต่อเนื่องจากซ้ายไปขวา
-        const momX = 88 + p * 195;
-        const momStep = Math.sin(p * Math.PI * 16);
-        const momBob = Math.abs(momStep) * 3.2;
+        const momX = 88 + p * 195, momStep = Math.sin(p * Math.PI * 16), momBob = Math.abs(momStep) * 3.2;
         mom.setAttribute('transform', `translate(${momX.toFixed(1)}, ${(groundY - momBob).toFixed(1)})`);
         mL1.setAttribute('d', `M-4,-3 L${(-6 + momStep * 4).toFixed(1)},3`);
         mL2.setAttribute('d', `M7,-3 L${(9 - momStep * 4).toFixed(1)},3`);
-
-        // ลูกกระรอก: เดินตาม (0..0.44) -> เบรกก้มเก็บ (0.44..0.68) -> วิ่งตามขบวน (0.68..1)
         let babyX, babyBob = 0, babyRot = 0, bStep = 0;
-        if (p < 0.44) {
-          const u = p / 0.44;
-          babyX = 32 + u * (coinDropX - 24 - 32);
-          bStep = Math.sin(p * Math.PI * 18);
-          babyBob = Math.abs(bStep) * 2.8;
-        } else if (p < 0.68) {
-          const u = (p - 0.44) / 0.24;
-          babyX = coinDropX - 24 + Math.min(1, u * 2) * 8;
-          // ก้มตัวลงแล้วเงยขึ้น
-          const bend = Math.sin(u * Math.PI);
-          babyRot = bend * 24;
-          babyBob = -bend * 1.5;
-        } else {
-          const u = (p - 0.68) / 0.32;
-          const easeOut = 1 - Math.pow(1 - u, 1.4);
-          babyX = (coinDropX - 16) + easeOut * 116;
-          bStep = Math.sin(u * Math.PI * 12);
-          babyBob = Math.abs(bStep) * 4.2;
-        }
+        if (p < 0.44) { const u = p / 0.44; babyX = 32 + u * (coinDropX - 24 - 32); bStep = Math.sin(p * Math.PI * 18); babyBob = Math.abs(bStep) * 2.8; }
+        else if (p < 0.68) { const u = (p - 0.44) / 0.24; babyX = coinDropX - 24 + Math.min(1, u * 2) * 8; const bend = Math.sin(u * Math.PI); babyRot = bend * 24; babyBob = -bend * 1.5; }
+        else { const u = (p - 0.68) / 0.32; babyX = (coinDropX - 16) + (1 - Math.pow(1 - u, 1.4)) * 116; bStep = Math.sin(u * Math.PI * 12); babyBob = Math.abs(bStep) * 4.2; }
         baby.setAttribute('transform', `translate(${babyX.toFixed(1)}, ${(groundY - babyBob).toFixed(1)}) rotate(${babyRot.toFixed(1)})`);
-        bL1.setAttribute('d', `M-3,-2 L${(-4 + bStep * 3.5).toFixed(1)},2.5`);
-        bL2.setAttribute('d', `M5,-2 L${(6 - bStep * 3.5).toFixed(1)},2.5`);
-
-        // เหรียญเขียวมรกต: หล่นจากแม่ (0.24..0.42) -> นอนบนพื้น (0.42..0.56) -> ลูกเก็บขึ้นชู (0.56..0.72) -> ติดตัวลูกไป (0.72..1)
-        if (p < 0.24) {
-          coin.setAttribute('opacity', '0');
-          spark.setAttribute('opacity', '0');
-        } else if (p < 0.42) {
-          const u = (p - 0.24) / 0.18;
-          const cx = (momX - 4) * (1 - u) + coinDropX * u;
-          // ตกแบบโค้งพาราโบลาพร้อมเด้งเบาๆ ตอนปลาย
-          const arcY = u < 0.78
-            ? (groundY - 26) + Math.pow(u / 0.78, 2) * 21
-            : (groundY - 5) - Math.sin(((u - 0.78) / 0.22) * Math.PI) * 6;
-          coin.setAttribute('opacity', '1');
-          coin.setAttribute('transform', `translate(${cx.toFixed(1)}, ${arcY.toFixed(1)})`);
-          spark.setAttribute('opacity', '0');
-        } else if (p < 0.56) {
-          coin.setAttribute('opacity', '1');
-          coin.setAttribute('transform', `translate(${coinDropX}, ${groundY - 5})`);
-          spark.setAttribute('opacity', '0');
-        } else if (p < 0.74) {
-          const u = (p - 0.56) / 0.18;
-          const liftY = (groundY - 5) - u * 18;
-          const cx = babyX + 18;
-          coin.setAttribute('opacity', '1');
-          coin.setAttribute('transform', `translate(${cx.toFixed(1)}, ${liftY.toFixed(1)})`);
-          const spOp = Math.sin(u * Math.PI);
-          spark.setAttribute('opacity', spOp.toFixed(2));
-          spark.setAttribute('transform', `translate(${cx.toFixed(1)}, ${(liftY - 8).toFixed(1)}) scale(${(0.7 + u * 0.5).toFixed(2)})`);
-        } else {
-          const cx = babyX + 16;
-          const cy = groundY - babyBob - 14;
-          coin.setAttribute('opacity', '0.95');
-          coin.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(0.82)`);
-          spark.setAttribute('opacity', '0');
-        }
-
+        bL1.setAttribute('d', `M-3,-2 L${(-4 + bStep * 3.5).toFixed(1)},2.5`); bL2.setAttribute('d', `M5,-2 L${(6 - bStep * 3.5).toFixed(1)},2.5`);
+        if (p < 0.24) { coin.setAttribute('opacity', '0'); spark.setAttribute('opacity', '0'); }
+        else if (p < 0.42) { const u = (p - 0.24) / 0.18, cx = (momX - 4) * (1 - u) + coinDropX * u; const arcY = u < 0.78 ? (groundY - 26) + Math.pow(u / 0.78, 2) * 21 : (groundY - 5) - Math.sin(((u - 0.78) / 0.22) * Math.PI) * 6; coin.setAttribute('opacity', '1'); coin.setAttribute('transform', `translate(${cx.toFixed(1)}, ${arcY.toFixed(1)})`); spark.setAttribute('opacity', '0'); }
+        else if (p < 0.56) { coin.setAttribute('opacity', '1'); coin.setAttribute('transform', `translate(${coinDropX}, ${groundY - 5})`); spark.setAttribute('opacity', '0'); }
+        else if (p < 0.74) { const u = (p - 0.56) / 0.18, liftY = (groundY - 5) - u * 18, cx = babyX + 18; coin.setAttribute('opacity', '1'); coin.setAttribute('transform', `translate(${cx.toFixed(1)}, ${liftY.toFixed(1)})`); spark.setAttribute('opacity', Math.sin(u * Math.PI).toFixed(2)); spark.setAttribute('transform', `translate(${cx.toFixed(1)}, ${(liftY - 8).toFixed(1)}) scale(${(0.7 + u * 0.5).toFixed(2)})`); }
+        else { coin.setAttribute('opacity', '0.95'); coin.setAttribute('transform', `translate(${(babyX + 16).toFixed(1)}, ${(groundY - babyBob - 14).toFixed(1)}) scale(0.82)`); spark.setAttribute('opacity', '0'); }
         if (p < 1) splashRaf = requestAnimationFrame(tick);
       }
       splashRaf = requestAnimationFrame(tick);
     }
-
-    // ==================== THEME 1B: SQUIRREL PIXEL 8-BIT (CHROME DINO STYLE) ====================
     function runSquirrelPixel(stage, duration) {
-      const cvs = document.createElement('canvas');
-      const W = 320, H = 140;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cvs.width = W * dpr;
-      cvs.height = H * dpr;
-      cvs.style.width = '100%';
-      cvs.style.maxWidth = '320px';
-      cvs.style.height = 'auto';
-      cvs.style.imageRendering = 'pixelated';
+      const cvs = document.createElement('canvas'), W = 320, H = 140, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cvs.width = W * dpr; cvs.height = H * dpr; cvs.style.cssText = 'width:100%;max-width:320px;height:auto;image-rendering:pixelated;';
       stage.appendChild(cvs);
-
-      const ctx = cvs.getContext('2d');
-      ctx.scale(dpr, dpr);
-      ctx.imageSmoothingEnabled = false;
-
-      const MOM_F1 = [
-        '..XXX....X..',
-        '.XXXXX..XX..',
-        '.XX..X.XXXX.',
-        '.XX..XXXXXX.',
-        '..XXXXXXXXX.',
-        '...XXXXXXX..',
-        '....XX..XX..',
-        '...XX....XX.'
-      ];
-      const MOM_F2 = [
-        '..XXX....X..',
-        '.XXXXX..XX..',
-        '.XX..X.XXXX.',
-        '.XX..XXXXXX.',
-        '..XXXXXXXXX.',
-        '...XXXXXXX..',
-        '.....XX.XX..',
-        '....XX...XX.'
-      ];
-      const BABY_F1 = [
-        '.XX...X.',
-        'XXX..XX.',
-        'X.XXXXX.',
-        '.XXXXXX.',
-        '..XXXX..',
-        '..X..X..'
-      ];
-      const BABY_F2 = [
-        '.XX...X.',
-        'XXX..XX.',
-        'X.XXXXX.',
-        '.XXXXXX.',
-        '..XXXX..',
-        '...XX...'
-      ];
-      const BABY_BEND = [
-        '.XX.....',
-        'XXX...X.',
-        'X.XXXXX.',
-        '..XXXXX.',
-        '..X..XX.',
-        '..X...X.'
-      ];
-
-      function drawSprite(grid, x, y, px, color) {
-        ctx.fillStyle = color;
-        for (let r = 0; r < grid.length; r++) {
-          for (let c = 0; c < grid[r].length; c++) {
-            if (grid[r][c] === 'X') {
-              ctx.fillRect(Math.round(x + c * px), Math.round(y + r * px), px, px);
-            }
-          }
-        }
-      }
-
-      const animDur = Math.max(1300, duration - 120);
-      const startTs = performance.now();
-      const groundY = 108;
-      const dropX = 164;
-
+      const ctx = cvs.getContext('2d'); ctx.scale(dpr, dpr); ctx.imageSmoothingEnabled = false;
+      const MOM_F1 = ['..XXX....X..','.XXXXX..XX..','.XX..X.XXXX.','.XX..XXXXXX.','..XXXXXXXXX.','...XXXXXXX..','....XX..XX..','...XX....XX.'];
+      const MOM_F2 = ['..XXX....X..','.XXXXX..XX..','.XX..X.XXXX.','.XX..XXXXXX.','..XXXXXXXXX.','...XXXXXXX..','.....XX.XX..','....XX...XX.'];
+      const BABY_F1 = ['.XX...X.','XXX..XX.','X.XXXXX.','.XXXXXX.','..XXXX..','..X..X..'];
+      const BABY_F2 = ['.XX...X.','XXX..XX.','X.XXXXX.','.XXXXXX.','..XXXX..','...XX...'];
+      const BABY_BEND = ['.XX.....','XXX...X.','X.XXXXX.','..XXXXX.','..X..XX.','..X...X.'];
+      function drawSprite(grid, x, y, px, color) { ctx.fillStyle = color; for (let r = 0; r < grid.length; r++) for (let c = 0; c < grid[r].length; c++) if (grid[r][c] === 'X') ctx.fillRect(Math.round(x + c * px), Math.round(y + r * px), px, px); }
+      const animDur = Math.max(1300, duration - 120), startTs = performance.now(), groundY = 108, dropX = 164;
       function tick(now) {
-        const p = Math.min(1, (now - startTs) / animDur);
-        ctx.clearRect(0, 0, W, H);
-
-        // เส้นพื้นพิกเซลแบบเกมไดโนเสาร์ Chrome
-        ctx.fillStyle = '#1E293B';
-        ctx.fillRect(16, groundY, W - 32, 2);
-        const scroll = Math.floor(p * 80);
-        for (let i = 0; i < 9; i++) {
-          const dx = 24 + ((i * 36 - scroll) % 276 + 276) % 276;
-          ctx.fillRect(dx, groundY + 6 + (i % 2) * 3, (i % 3 === 0 ? 8 : 4), 2);
-        }
-
-        // แม่กระรอกพิกเซล
-        const momX = 74 + p * 185;
-        const momFrame = Math.floor(p * 18) % 2 === 0 ? MOM_F1 : MOM_F2;
-        const momY = groundY - 8 * 4 - (Math.floor(p * 18) % 2) * 2;
-        drawSprite(momFrame, momX, momY, 4, '#E2E8F0');
-        // ตาแม่
-        ctx.fillStyle = '#090D16';
-        ctx.fillRect(Math.round(momX + 9 * 4), Math.round(momY + 2 * 4), 3, 3);
-
-        // ลูกกระรอกพิกเซล
+        const p = Math.min(1, (now - startTs) / animDur); ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#1E293B'; ctx.fillRect(16, groundY, W - 32, 2);
+        const scroll = Math.floor(p * 80); for (let i = 0; i < 9; i++) ctx.fillRect(24 + ((i * 36 - scroll) % 276 + 276) % 276, groundY + 6 + (i % 2) * 3, (i % 3 === 0 ? 8 : 4), 2);
+        const momX = 74 + p * 185, momFrame = Math.floor(p * 18) % 2 === 0 ? MOM_F1 : MOM_F2, momY = groundY - 32 - (Math.floor(p * 18) % 2) * 2;
+        drawSprite(momFrame, momX, momY, 4, '#E2E8F0'); ctx.fillStyle = '#090D16'; ctx.fillRect(Math.round(momX + 36), Math.round(momY + 8), 3, 3);
         let babyX, babyY, babyGrid;
-        if (p < 0.44) {
-          const u = p / 0.44;
-          babyX = 24 + u * (dropX - 30 - 24);
-          const f = Math.floor(p * 20) % 2;
-          babyGrid = f === 0 ? BABY_F1 : BABY_F2;
-          babyY = groundY - 6 * 3.5 - f * 2;
-        } else if (p < 0.68) {
-          babyX = dropX - 28;
-          babyGrid = BABY_BEND;
-          babyY = groundY - 6 * 3.5 + 1;
-        } else {
-          const u = (p - 0.68) / 0.32;
-          babyX = (dropX - 28) + u * 118;
-          const f = Math.floor(u * 14) % 2;
-          babyGrid = f === 0 ? BABY_F1 : BABY_F2;
-          babyY = groundY - 6 * 3.5 - f * 3;
-        }
+        if (p < 0.44) { const u = p / 0.44, f = Math.floor(p * 20) % 2; babyX = 24 + u * (dropX - 54); babyGrid = f === 0 ? BABY_F1 : BABY_F2; babyY = groundY - 21 - f * 2; }
+        else if (p < 0.68) { babyX = dropX - 28; babyGrid = BABY_BEND; babyY = groundY - 20; }
+        else { const u = (p - 0.68) / 0.32, f = Math.floor(u * 14) % 2; babyX = (dropX - 28) + u * 118; babyGrid = f === 0 ? BABY_F1 : BABY_F2; babyY = groundY - 21 - f * 3; }
         drawSprite(babyGrid, babyX, babyY, 3.5, '#CBD5E1');
-
-        // เหรียญพิกเซลเขียวมรกต
         if (p >= 0.24) {
           let cx, cy;
-          if (p < 0.42) {
-            const u = (p - 0.24) / 0.18;
-            cx = (momX + 8) * (1 - u) + dropX * u;
-            cy = (groundY - 24) + Math.pow(u, 1.8) * 16;
-          } else if (p < 0.58) {
-            cx = dropX; cy = groundY - 8;
-          } else if (p < 0.72) {
-            const u = (p - 0.58) / 0.14;
-            cx = babyX + 26; cy = (groundY - 8) - u * 16;
-            // ประกายพิกเซล 8-bit
-            ctx.fillStyle = '#6EE7B7';
-            ctx.fillRect(Math.round(cx + 2), Math.round(cy - 8), 3, 3);
-            ctx.fillRect(Math.round(cx - 5), Math.round(cy - 4), 3, 3);
-            ctx.fillRect(Math.round(cx + 9), Math.round(cy - 4), 3, 3);
-          } else {
-            cx = babyX + 26; cy = babyY + 2;
-          }
-          ctx.fillStyle = '#10B981';
-          ctx.fillRect(Math.round(cx), Math.round(cy), 8, 8);
-          ctx.fillStyle = '#6EE7B7';
-          ctx.fillRect(Math.round(cx + 2), Math.round(cy + 2), 3, 3);
+          if (p < 0.42) { const u = (p - 0.24) / 0.18; cx = (momX + 8) * (1 - u) + dropX * u; cy = (groundY - 24) + Math.pow(u, 1.8) * 16; }
+          else if (p < 0.58) { cx = dropX; cy = groundY - 8; }
+          else if (p < 0.72) { const u = (p - 0.58) / 0.14; cx = babyX + 26; cy = (groundY - 8) - u * 16; ctx.fillStyle = '#6EE7B7'; ctx.fillRect(Math.round(cx + 2), Math.round(cy - 8), 3, 3); ctx.fillRect(Math.round(cx - 5), Math.round(cy - 4), 3, 3); ctx.fillRect(Math.round(cx + 9), Math.round(cy - 4), 3, 3); }
+          else { cx = babyX + 26; cy = babyY + 2; }
+          ctx.fillStyle = '#10B981'; ctx.fillRect(Math.round(cx), Math.round(cy), 8, 8); ctx.fillStyle = '#6EE7B7'; ctx.fillRect(Math.round(cx + 2), Math.round(cy + 2), 3, 3);
         }
-
         if (p < 1) splashRaf = requestAnimationFrame(tick);
       }
       splashRaf = requestAnimationFrame(tick);
     }
-
-    // ==================== THEME 2: PULSE VAULT ====================
     function runPulseVault(stage, duration) {
-      stage.innerHTML = `
-        <div class="vault-wrap">
-          <div id="vaultPulse" class="vault-pulse"></div>
-          <svg class="vault-svg" viewBox="0 0 132 132">
-            <circle class="vault-ring-bg" cx="66" cy="66" r="60"/>
-            <circle id="vaultFg" class="vault-ring-fg" cx="66" cy="66" r="60"/>
-          </svg>
-          <img id="vaultLogo" src="./icon.png" alt="FORCE Money" class="vault-logo"
-            onerror="this.outerHTML='<div id=vaultLogo class=vault-logo-fallback>F</div>'">
-        </div>
-      `;
-      const fg = document.getElementById('vaultFg');
-      const pulse = document.getElementById('vaultPulse');
-      const logo = document.getElementById('vaultLogo');
-      const ringDur = Math.min(1300, duration * 0.65);
-
-      requestAnimationFrame(() => {
-        if (logo) logo.classList.add('in');
-        fg.style.transition = `stroke-dashoffset ${ringDur}ms cubic-bezier(0.22, 1, 0.36, 1)`;
-        fg.style.strokeDashoffset = '0';
-      });
-      setTimeout(() => {
-        pulse.style.transition = 'transform 0.7s ease-out, opacity 0.7s ease-out';
-        pulse.style.opacity = '0.8';
-        pulse.style.transform = 'scale(1.18)';
-        setTimeout(() => { pulse.style.opacity = '0'; }, 180);
-      }, ringDur * 0.72);
+      stage.innerHTML = `<div class="vault-wrap"><div id="vaultPulse" class="vault-pulse"></div><svg class="vault-svg" viewBox="0 0 132 132"><circle class="vault-ring-bg" cx="66" cy="66" r="60"/><circle id="vaultFg" class="vault-ring-fg" cx="66" cy="66" r="60"/></svg><img id="vaultLogo" src="./icon.png" alt="FORCE Money" class="vault-logo" onerror="this.outerHTML='<div id=vaultLogo class=vault-logo-fallback>F</div>'"></div>`;
+      const fg = document.getElementById('vaultFg'), pulse = document.getElementById('vaultPulse'), logo = document.getElementById('vaultLogo'), ringDur = Math.min(1300, duration * 0.65);
+      requestAnimationFrame(() => { if (logo) logo.classList.add('in'); fg.style.transition = `stroke-dashoffset ${ringDur}ms cubic-bezier(0.22, 1, 0.36, 1)`; fg.style.strokeDashoffset = '0'; });
+      setTimeout(() => { pulse.style.transition = 'transform 0.7s ease-out, opacity 0.7s ease-out'; pulse.style.opacity = '0.8'; pulse.style.transform = 'scale(1.18)'; setTimeout(() => { pulse.style.opacity = '0'; }, 180); }, ringDur * 0.72);
     }
-
-    // ==================== THEME 3: ORBIT ALL-IN-ONE ====================
     function runOrbitAllInOne(stage, duration) {
-      const icons = [
-        '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/></svg>',
-        '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
-        '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
-        '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>',
-        '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>'
-      ];
-      stage.innerHTML = `
-        <div class="orbit-wrap">
-          <div id="orbitRing" class="orbit-ring"></div>
-          ${icons.map((ic, i) => `<div id="orbN${i}" class="orbit-node">${ic}</div>`).join('')}
-          <div id="orbitCore" class="orbit-core">
-            <img src="./icon.png" alt="F" onerror="this.outerHTML='<span style=font-weight:800;font-size:28px;color:#10B981>F</span>'">
-          </div>
-        </div>
-      `;
-      const nodes = icons.map((_, i) => document.getElementById('orbN' + i));
-      const core = document.getElementById('orbitCore');
-      const ring = document.getElementById('orbitRing');
-      const animDur = Math.min(1350, duration * 0.68);
-      const startTs = performance.now();
-
+      const icons = ['<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/></svg>','<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>','<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>','<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>','<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>'];
+      stage.innerHTML = `<div class="orbit-wrap"><div id="orbitRing" class="orbit-ring"></div>${icons.map((ic, i) => `<div id="orbN${i}" class="orbit-node">${ic}</div>`).join('')}<div id="orbitCore" class="orbit-core"><img src="./icon.png" alt="F" onerror="this.outerHTML='<span style=font-weight:800;font-size:28px;color:#10B981>F</span>'"></div></div>`;
+      const nodes = icons.map((_, i) => document.getElementById('orbN' + i)), core = document.getElementById('orbitCore'), ring = document.getElementById('orbitRing'), animDur = Math.min(1350, duration * 0.68), startTs = performance.now();
       function tick(now) {
-        const p = Math.min(1, (now - startTs) / animDur);
-        const ease = 1 - Math.pow(1 - p, 3);
-        const radius = 74 * (1 - ease);
-        const rot = ease * Math.PI * 0.9;
-        nodes.forEach((el, i) => {
-          const ang = (i / nodes.length) * Math.PI * 2 - Math.PI / 2 + rot;
-          const x = Math.cos(ang) * radius;
-          const y = Math.sin(ang) * radius;
-          const sc = 1 - ease * 0.55;
-          const op = p < 0.72 ? 1 : Math.max(0, 1 - (p - 0.72) / 0.28);
-          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(2)})`;
-          el.style.opacity = op.toFixed(2);
-        });
-        if (p > 0.55) {
-          core.classList.add('in');
-          ring.style.opacity = '0';
-          ring.style.transform = 'scale(0.55)';
-        }
+        const p = Math.min(1, (now - startTs) / animDur), ease = 1 - Math.pow(1 - p, 3), radius = 74 * (1 - ease), rot = ease * Math.PI * 0.9;
+        nodes.forEach((el, i) => { const ang = (i / nodes.length) * Math.PI * 2 - Math.PI / 2 + rot; el.style.transform = `translate(${(Math.cos(ang) * radius).toFixed(1)}px, ${(Math.sin(ang) * radius).toFixed(1)}px) scale(${(1 - ease * 0.55).toFixed(2)})`; el.style.opacity = (p < 0.72 ? 1 : Math.max(0, 1 - (p - 0.72) / 0.28)).toFixed(2); });
+        if (p > 0.55) { core.classList.add('in'); ring.style.opacity = '0'; ring.style.transform = 'scale(0.55)'; }
         if (p < 1) splashRaf = requestAnimationFrame(tick);
       }
       splashRaf = requestAnimationFrame(tick);
     }
-
-    // ==================== THEME 4: CONSISTENCY COUNTER ====================
     function runConsistencyCounter(stage, duration) {
-      const { dayOfYear, totalDays, pct } = getDayProgress();
-      const year = new Date().getFullYear();
-      stage.innerHTML = `
-        <div class="consist-card">
-          <div class="consist-tag">● DAILY CHECK-IN • ${year}</div>
-          <div class="consist-day">DAY <b id="cDayNum">0</b> <span>/ ${totalDays}</span></div>
-          <div class="consist-bar-bg"><div id="cBarFg" class="consist-bar-fg"></div></div>
-          <div class="consist-pct"><span>ปีนี้ผ่านไปแล้ว</span><span style="color:#34D399;font-weight:600">${pct}%</span></div>
-        </div>
-      `;
-      const numEl = document.getElementById('cDayNum');
-      const barEl = document.getElementById('cBarFg');
-      const startNum = Math.max(1, dayOfYear - 28);
-      const countDur = Math.min(950, duration * 0.5);
-      const startTs = performance.now();
-
+      const { dayOfYear, totalDays, pct } = getDayProgress(), year = new Date().getFullYear();
+      stage.innerHTML = `<div class="consist-card"><div class="consist-tag">● DAILY CHECK-IN • ${year}</div><div class="consist-day">DAY <b id="cDayNum">0</b> <span>/ ${totalDays}</span></div><div class="consist-bar-bg"><div id="cBarFg" class="consist-bar-fg"></div></div><div class="consist-pct"><span>ปีนี้ผ่านไปแล้ว</span><span style="color:#34D399;font-weight:600">${pct}%</span></div></div>`;
+      const numEl = document.getElementById('cDayNum'), barEl = document.getElementById('cBarFg'), startNum = Math.max(1, dayOfYear - 28), countDur = Math.min(950, duration * 0.5), startTs = performance.now();
       requestAnimationFrame(() => { barEl.style.width = pct + '%'; });
-
-      function tick(now) {
-        const p = Math.min(1, (now - startTs) / countDur);
-        const ease = 1 - Math.pow(1 - p, 3);
-        numEl.textContent = Math.round(startNum + (dayOfYear - startNum) * ease);
-        if (p < 1) splashRaf = requestAnimationFrame(tick);
-      }
+      function tick(now) { const p = Math.min(1, (now - startTs) / countDur); numEl.textContent = Math.round(startNum + (dayOfYear - startNum) * (1 - Math.pow(1 - p, 3))); if (p < 1) splashRaf = requestAnimationFrame(tick); }
       splashRaf = requestAnimationFrame(tick);
     }
-
-    // ==================== THEME 5: TIME OF DAY ====================
     function runTimeOfDay(stage, subEl, customMotto) {
       const h = new Date().getHours();
       let greet, defaultSub, iconSvg, accent;
-      if (h >= 5 && h < 12) {
-        greet = 'Good morning, Force';
-        defaultSub = 'เริ่มวันใหม่แบบคุมเกมการเงินได้';
-        accent = '#FBBF24';
-        iconSvg = '<svg width="36" height="36" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
-      } else if (h >= 12 && h < 18) {
-        greet = 'Afternoon check-in';
-        defaultSub = 'อย่าลืมจดรายการระหว่างวันนะ';
-        accent = '#38BDF8';
-        iconSvg = '<svg width="36" height="36" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v2m6.36 1.64l-1.41 1.41M21 12h-2M7 18h11a4 4 0 000-8 5 5 0 00-9.6-1.5A3.5 3.5 0 007 18z"/></svg>';
-      } else {
-        greet = 'Wrapping up the day';
-        defaultSub = 'ปิดยอดวันนี้ให้เรียบร้อยก่อนพักผ่อน';
-        accent = '#A78BFA';
-        iconSvg = '<svg width="34" height="34" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
-      }
-
-      stage.innerHTML = `
-        <div id="todBox" class="tod-icon-box" style="border-color:${accent}44;">
-          ${iconSvg}
-          <div id="todChk" class="tod-check">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-          </div>
-        </div>
-        <div id="todGreet" class="tod-greet">${greet}</div>
-      `;
+      if (h >= 5 && h < 12) { greet = 'Good morning, Force'; defaultSub = 'เริ่มวันใหม่แบบคุมเกมการเงินได้'; accent = '#FBBF24'; iconSvg = '<svg width="36" height="36" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>'; }
+      else if (h >= 12 && h < 18) { greet = 'Afternoon check-in'; defaultSub = 'อย่าลืมจดรายการระหว่างวันนะ'; accent = '#38BDF8'; iconSvg = '<svg width="36" height="36" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v2m6.36 1.64l-1.41 1.41M21 12h-2M7 18h11a4 4 0 000-8 5 5 0 00-9.6-1.5A3.5 3.5 0 007 18z"/></svg>'; }
+      else { greet = 'Wrapping up the day'; defaultSub = 'ปิดยอดวันนี้ให้เรียบร้อยก่อนพักผ่อน'; accent = '#A78BFA'; iconSvg = '<svg width="34" height="34" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>'; }
+      stage.innerHTML = `<div id="todBox" class="tod-icon-box" style="border-color:${accent}44;">${iconSvg}<div id="todChk" class="tod-check"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div></div><div id="todGreet" class="tod-greet">${greet}</div>`;
       subEl.textContent = customMotto || defaultSub;
-
-      requestAnimationFrame(() => {
-        document.getElementById('todBox').classList.add('in');
-        document.getElementById('todChk').classList.add('in');
-        document.getElementById('todGreet').classList.add('in');
-        subEl.classList.add('in');
-      });
+      requestAnimationFrame(() => { document.getElementById('todBox').classList.add('in'); document.getElementById('todChk').classList.add('in'); document.getElementById('todGreet').classList.add('in'); subEl.classList.add('in'); });
     }
-
-    // ==================== SETTINGS MODAL ====================
-    function openSettingsModal() {
-      draftCfg = loadSplashCfg();
-      renderSettingsUI();
-      document.getElementById('settingsModal').classList.remove('hidden');
-    }
-    function closeSettingsModal() {
-      document.getElementById('settingsModal').classList.add('hidden');
-    }
+    function openSettingsModal() { draftCfg = loadSplashCfg(); renderSettingsUI(); document.getElementById('settingsModal').classList.remove('hidden'); }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
     function renderSettingsUI() {
-      document.querySelectorAll('#modeChips .chip-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === draftCfg.mode);
-      });
-      document.querySelectorAll('#squirrelStyleChips .chip-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.sq === draftCfg.squirrelStyle);
-      });
-      document.querySelectorAll('#themeList .theme-row').forEach(r => {
-        r.classList.toggle('active', r.dataset.theme === draftCfg.theme);
-      });
-      document.querySelectorAll('#durationChips .chip-btn').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.dur) === Number(draftCfg.duration));
-      });
+      document.querySelectorAll('#modeChips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === draftCfg.mode));
+      document.querySelectorAll('#squirrelStyleChips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.sq === draftCfg.squirrelStyle));
+      document.querySelectorAll('#themeList .theme-row').forEach(r => r.classList.toggle('active', r.dataset.theme === draftCfg.theme));
+      document.querySelectorAll('#durationChips .chip-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.dur) === Number(draftCfg.duration)));
       document.getElementById('mottoInput').value = draftCfg.motto || '';
     }
     function selectMode(m) { draftCfg.mode = m; renderSettingsUI(); }
     function selectSquirrelStyle(s) { draftCfg.squirrelStyle = s; renderSettingsUI(); }
     function selectTheme(t) { draftCfg.theme = t; draftCfg.mode = 'fixed'; renderSettingsUI(); }
     function selectDuration(d) { draftCfg.duration = d; renderSettingsUI(); }
+    function previewTheme(theme) { draftCfg.motto = document.getElementById('mottoInput').value.trim(); playSplash(theme, draftCfg, true); }
+    function previewCurrentMode() { draftCfg.motto = document.getElementById('mottoInput').value.trim(); playSplash(draftCfg.mode === 'fixed' ? draftCfg.theme : ALL_THEMES[Math.floor(Math.random() * ALL_THEMES.length)], draftCfg, true); }
+    function saveSettingsModal() { draftCfg.motto = document.getElementById('mottoInput').value.trim(); saveSplashCfg(draftCfg); closeSettingsModal(); }
 
-    function previewTheme(theme) {
-      draftCfg.motto = document.getElementById('mottoInput').value.trim();
-      playSplash(theme, draftCfg, true);
-    }
-    function previewCurrentMode() {
-      draftCfg.motto = document.getElementById('mottoInput').value.trim();
-      const t = draftCfg.mode === 'fixed'
-        ? draftCfg.theme
-        : ALL_THEMES[Math.floor(Math.random() * ALL_THEMES.length)];
-      playSplash(t, draftCfg, true);
-    }
-    function saveSettingsModal() {
-      draftCfg.motto = document.getElementById('mottoInput').value.trim();
-      saveSplashCfg(draftCfg);
-      closeSettingsModal();
-    }
-
-    // ==================== FACE ID & AUTH FLOW (เดิม 100%) ====================
     async function setupApp() {
-      const msg = document.getElementById('setupMsg');
-      const rawUrl = document.getElementById('urlInput').value.trim();
-      if (!rawUrl.startsWith('https://')) {
-        msg.textContent = 'กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://';
-        return;
-      }
-      if (!window.PublicKeyCredential) {
-        msg.textContent = 'เบราว์เซอร์นี้ไม่รองรับ WebAuthn / Face ID';
-        return;
-      }
-
-      msg.style.color = '#94A3B8';
-      msg.textContent = 'กำลังเรียก Face ID...';
-
+      const msg = document.getElementById('setupMsg'), rawUrl = document.getElementById('urlInput').value.trim();
+      if (!rawUrl.startsWith('https://')) { msg.textContent = 'กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://'; return; }
+      if (!window.PublicKeyCredential) { msg.textContent = 'เบราว์เซอร์นี้ไม่รองรับ WebAuthn / Face ID'; return; }
+      msg.style.color = '#94A3B8'; msg.textContent = 'กำลังเรียก Face ID...';
       try {
         const cred = await navigator.credentials.create({
           publicKey: {
             challenge: crypto.getRandomValues(new Uint8Array(32)),
             rp: { name: 'FORCE Money', id: window.location.hostname },
-            user: {
-              id: crypto.getRandomValues(new Uint8Array(16)),
-              name: 'force-owner',
-              displayName: 'FORCE Money'
-            },
-            pubKeyCredParams: [
-              { alg: -7, type: 'public-key' },
-              { alg: -257, type: 'public-key' }
-            ],
-            authenticatorSelection: {
-              authenticatorAttachment: 'platform',
-              userVerification: 'required',
-              residentKey: 'preferred'
-            },
+            user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'force-owner', displayName: 'FORCE Money' },
+            pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
             timeout: 60000
           }
         });
-
         localStorage.setItem(KEY_URL, rawUrl);
         localStorage.setItem(KEY_CRED, bufToB64(cred.rawId));
         msg.textContent = '';
         openIframeWithSplash();
-      } catch (err) {
-        msg.style.color = '#F87171';
-        msg.textContent = 'ตั้งค่า Face ID ไม่สำเร็จ (ลองกดยืนยันใหม่อีกครั้ง)';
-      }
+      } catch (err) { msg.style.color = '#F87171'; msg.textContent = 'ตั้งค่า Face ID ไม่สำเร็จ (ลองกดยืนยันใหม่อีกครั้ง)'; }
     }
-
     async function unlockApp() {
-      const msg = document.getElementById('lockMsg');
-      const credId = localStorage.getItem(KEY_CRED);
+      const msg = document.getElementById('lockMsg'), credId = localStorage.getItem(KEY_CRED);
       if (!credId) { showScreen('setupScreen'); return; }
-
-      msg.style.color = '#94A3B8';
-      msg.textContent = 'กำลังตรวจสอบ Face ID...';
-
+      msg.style.color = '#94A3B8'; msg.textContent = 'กำลังตรวจสอบ Face ID...';
       try {
         await navigator.credentials.get({
           publicKey: {
             challenge: crypto.getRandomValues(new Uint8Array(32)),
             rpId: window.location.hostname,
-            allowCredentials: [{
-              id: b64ToBuf(credId),
-              type: 'public-key',
-              transports: ['internal']
-            }],
-            userVerification: 'required',
-            timeout: 60000
+            allowCredentials: [{ id: b64ToBuf(credId), type: 'public-key', transports: ['internal'] }],
+            userVerification: 'required', timeout: 60000
           }
         });
         msg.textContent = '';
         openIframeWithSplash();
-      } catch (err) {
-        msg.style.color = '#F87171';
-        msg.textContent = 'ยกเลิกหรือสแกนไม่ผ่าน — แตะหน้าจอเพื่อลองใหม่';
-      }
+      } catch (err) { msg.style.color = '#F87171'; msg.textContent = 'ยกเลิกหรือสแกนไม่ผ่าน — แตะหน้าจอเพื่อลองใหม่'; }
     }
-
     function resetAll() {
       if (confirm('ต้องการล้างลิงก์และการตั้งค่า Face ID เพื่อตั้งค่าใหม่ใช่หรือไม่?')) {
-        localStorage.removeItem(KEY_URL);
-        localStorage.removeItem(KEY_CRED);
-        document.getElementById('appFrame').src = 'about:blank';
-        document.getElementById('appFrame').style.display = 'none';
-        isUnlocked = false;
-        stopSplashImmediate();
-        showScreen('setupScreen');
+        localStorage.removeItem(KEY_URL); localStorage.removeItem(KEY_CRED);
+        document.getElementById('appFrame').src = 'about:blank'; document.getElementById('appFrame').style.display = 'none';
+        isUnlocked = false; stopSplashImmediate(); showScreen('setupScreen');
       }
     }
-
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') {
-        hiddenAt = Date.now();
-      } else if (document.visibilityState === 'visible' && isUnlocked) {
-        if (hiddenAt && (Date.now() - hiddenAt > GRACE_MS)) {
-          isUnlocked = false;
-          stopSplashImmediate();
-          showScreen('lockScreen');
-        }
+      if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+      else if (document.visibilityState === 'visible' && isUnlocked && hiddenAt && (Date.now() - hiddenAt > GRACE_MS)) {
+        isUnlocked = false; stopSplashImmediate(); document.getElementById('offlineScreen').classList.add('hidden'); showScreen('lockScreen');
       }
     });
-
     window.addEventListener('load', () => {
-      const hasUrl = localStorage.getItem(KEY_URL);
-      const hasCred = localStorage.getItem(KEY_CRED);
-      if (hasUrl && hasCred) {
-        showScreen('lockScreen');
-      } else {
-        showScreen('setupScreen');
-      }
+      if (localStorage.getItem(KEY_URL) && localStorage.getItem(KEY_CRED)) showScreen('lockScreen');
+      else showScreen('setupScreen');
     });
   </script>
 </body>
